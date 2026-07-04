@@ -1,0 +1,39 @@
+{
+  "step_id": "step1",
+  "title": "企业访谈",
+  "skill_id": "interview",
+  "ui_component": "static/step1_interview.html",
+  "required_role": "viewer",
+  "description": "收集企业基本信息（经营平台、业务模式等），生成 company_profile",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "answers": {
+        "type": "object",
+        "description": "问题 id 到答案的映射，如 {q1: 'Amazon', q2: '精品模式'}"
+      }
+    },
+    "required": ["answers"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "company_profile": {
+        "type": "object",
+        "properties": {
+          "company_id": {"type": "string"},
+          "platform": {"type": "string"},
+          "business_model": {"type": "string"},
+          "created_at": {"type": "string"}
+        },
+        "required": ["company_id", "platform", "business_model"]
+      }
+    },
+    "required": ["company_profile"]
+  },
+  "questions": [
+    {"id": "q1", "question": "您主要经营哪些平台？", "type": "multiple_choice", "options": ["Amazon", "eBay", "Walmart", "Shopify"]},
+    {"id": "q2", "question": "您的业务模式是？", "type": "single_choice", "options": ["精品模式", "铺货模式", "品牌出海"]}
+  ],
+  "mock_data_path": "data/mock/mock_company_data.json"
+}

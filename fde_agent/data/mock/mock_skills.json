@@ -1,0 +1,32 @@
+{
+  "skills": [
+    {
+      "key": "voc_review_insight",
+      "name": "VOC 评论洞察 Skill",
+      "version": "v1.0",
+      "owner": "FDE Team",
+      "scene": "分析 Amazon 评论、Q&A、客服反馈，沉淀痛点归因和优化动作。",
+      "inputs": "评论 CSV、ASIN、时间范围、补充业务规则。",
+      "permissions": "Amazon 运营可用；不可读取利润、采购成本和供应商合同。"
+    },
+    {
+      "key": "listing_optimization",
+      "name": "Listing 优化 Skill",
+      "version": "v0.8",
+      "owner": "FDE Team",
+      "scene": "基于 VOC 和竞品卖点优化标题、五点、A+ 和图片 Brief。",
+      "inputs": "ASIN、Listing 文案、关键词、VOC 报告。",
+      "permissions": "Amazon 运营和设计可用。"
+    },
+    {
+      "key": "ad_review",
+      "name": "广告复盘 Skill",
+      "version": "v0.6",
+      "owner": "FDE Team",
+      "scene": "复盘广告花费、搜索词和转化，输出否词与预算建议。",
+      "inputs": "广告报表、搜索词报告、目标 ACOS。",
+      "permissions": "广告运营和负责人可用。"
+    }
+  ]
+}
+

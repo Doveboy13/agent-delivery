@@ -1,0 +1,25 @@
+{
+  "name": "fde-agent-streamlit-demo",
+  "version": "0.1.0",
+  "source": "fde-agent-client-v7-6-skill-evolution-workbench-demo-2026-07-04.html",
+  "components": [
+    "header.html",
+    "global_chat_drawer.html",
+    "step_1_mode_select.html",
+    "step_2_company_info.html",
+    "step_3_upload_docs.html",
+    "step_4_ai_parse.html",
+    "step_5_confirm_understanding.html",
+    "step_6_generate_package.html",
+    "step_7_publish_confirm.html",
+    "workbench_skill_catalog.html",
+    "workbench_skill_detail.html",
+    "voc_skill_runner.html",
+    "voc_report.html",
+    "evolution_station.html"
+  ],
+  "streamlit_entry": "app.py",
+  "state_owner": "streamlit",
+  "component_owner": "html"
+}
+

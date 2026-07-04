@@ -1,0 +1,42 @@
+{
+  "tasks": [
+    {
+      "id": "task_001",
+      "title": "本周 VOC 评论分析",
+      "status": "pending",
+      "due_date": "2026-07-10"
+    },
+    {
+      "id": "task_002",
+      "title": "Listing 标题优化",
+      "status": "in_progress",
+      "due_date": "2026-07-08"
+    },
+    {
+      "id": "task_003",
+      "title": "竞品价格监控配置",
+      "status": "pending",
+      "due_date": "2026-07-15"
+    }
+  ],
+  "skills": [
+    {
+      "id": "voc_analysis",
+      "name": "VOC 评论分析",
+      "description": "自动分析客户评论，提取痛点与改进建议",
+      "available": true
+    },
+    {
+      "id": "listing_optimization",
+      "name": "Listing 优化",
+      "description": "基于关键词与竞品优化商品标题与描述",
+      "available": true
+    },
+    {
+      "id": "competitor_monitor",
+      "name": "竞品监控",
+      "description": "实时监控竞品价格、评价、库存变化",
+      "available": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "summary": "用户对产品质量整体满意，但包装和说明书需改进。",
+  "detailed_analysis": {
+    "user_pain_points": [
+      "包装容易破损，运输途中损坏率高",
+      "说明书不够详细，新手难以操作",
+      "部分配件缺少标识"
+    ],
+    "product_suggestions": [
+      "升级包装材料为加厚瓦楞纸",
+      "提供多语言图文说明书",
+      "在配件上加印型号标识"
+    ],
+    "feature_requests": [
+      "增加防水功能",
+      "提供替换配件套装"
+    ],
+    "sentiment": {
+      "positive": 70,
+      "negative": 30
+    }
+  },
+  "generated_at": "2026-07-04T00:00:00+08:00"
+}

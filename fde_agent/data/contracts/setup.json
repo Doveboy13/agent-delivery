@@ -1,0 +1,16 @@
+{
+  "stage_id": "setup",
+  "title": "AI 开荒配置",
+  "skill_id": "interview",
+  "required_role": "manager",
+  "description": "7 步引导式配置：选行业 → 确认公司信息 → 上传文档 → AI 解析 → 确认理解 → 生成开荒包 → 发布",
+  "steps": [
+    {"step": 1, "component": "step_1_mode_select.html", "skill_id": "interview", "event": "setup:set_mode", "title": "选择跨境公司场景"},
+    {"step": 2, "component": "step_2_company_info.html", "skill_id": "interview", "event": "setup:update_company", "title": "确认公司基础信息"},
+    {"step": 3, "component": "step_3_upload_docs.html", "skill_id": "interview", "event": "file:upload", "title": "上传企业文档"},
+    {"step": 4, "component": "step_4_ai_parse.html", "skill_id": "interview", "event": "analysis:start", "title": "AI 解析企业画像"},
+    {"step": 5, "component": "step_5_confirm_understanding.html", "skill_id": "interview", "event": "understanding:update", "title": "确认 AI 理解"},
+    {"step": 6, "component": "step_6_generate_package.html", "skill_id": "solution_generation", "event": "package:generate", "title": "生成开荒包"},
+    {"step": 7, "component": "step_7_publish_confirm.html", "skill_id": "solution_generation", "event": "package:publish", "title": "确认发布"}
+  ]
+}

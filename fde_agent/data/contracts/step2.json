@@ -1,0 +1,37 @@
+{
+  "step_id": "step2",
+  "title": "AI 落地方案生成",
+  "skill_id": "solution_generation",
+  "ui_component": "static/step2_solution.html",
+  "required_role": "manager",
+  "description": "基于 company_profile 生成实施路径、能力配置和治理规则",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "company_id": {"type": "string"}
+    },
+    "required": ["company_id"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "solution": {
+        "type": "object",
+        "properties": {
+          "implementation_path": {"type": "array", "items": {"type": "string"}},
+          "capability_config": {
+            "type": "object",
+            "properties": {
+              "recommended_skills": {"type": "array", "items": {"type": "string"}},
+              "permission_matrix": {"type": "object"}
+            }
+          },
+          "governance_rules": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["implementation_path", "capability_config", "governance_rules"]
+      }
+    },
+    "required": ["solution"]
+  },
+  "mock_data_path": "data/mock/mock_solution.json"
+}

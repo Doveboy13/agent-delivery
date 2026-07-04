@@ -1,0 +1,26 @@
+{
+  "admin": {
+    "label": "管理员",
+    "skills": ["*"],
+    "description": "全部权限，可访问所有 stage 与 Skill"
+  },
+  "manager": {
+    "label": "经理",
+    "skills": [
+      "interview",
+      "workspace",
+      "solution_generation",
+      "voc_analysis",
+      "voc_review_insight",
+      "listing_optimization",
+      "ad_review",
+      "feedback_review"
+    ],
+    "description": "可运行 VOC/Listing/广告 Skill，审核反馈，管理工作台"
+  },
+  "viewer": {
+    "label": "运营",
+    "skills": ["interview", "workspace", "listing_optimization"],
+    "description": "可参与开荒配置、查看工作台、运行 Listing Skill；不能运行 VOC、不能审核反馈"
+  }
+}

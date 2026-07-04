@@ -1,0 +1,20 @@
+<section class="component">
+  <div class="hero">
+    <span class="tag accent">VOC REVIEW INSIGHT</span>
+    <h1>直接调用 VOC 评论洞察 Skill</h1>
+    <p>Amazon 运营在这里输入对话式任务，系统读取评论数据、企业上下文和 Skill 规则后生成报告。</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>任务输入</h3>
+      <p>{{voc_task}}</p>
+      <div class="chips">{{voc_sources}}</div>
+    </div>
+    <div class="card">
+      <h3>运行状态</h3>
+      <div class="progress-track"><div class="progress-fill" style="--progress: {{voc_progress}}%;"></div></div>
+      <div class="list">{{voc_steps}}</div>
+    </div>
+  </div>
+</section>
+

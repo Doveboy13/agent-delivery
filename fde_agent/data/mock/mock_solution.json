@@ -1,0 +1,28 @@
+{
+  "solution": {
+    "company_profile": {
+      "company_id": "comp_demo_001",
+      "platform": "Amazon",
+      "business_model": "精品模式"
+    },
+    "implementation_path": [
+      "VOC 评论分析",
+      "Listing 优化",
+      "竞品监控",
+      "广告投放优化"
+    ],
+    "capability_config": {
+      "recommended_skills": ["voc_analysis", "listing_optimization"],
+      "permission_matrix": {
+        "运营": ["view_voc", "view_listing"],
+        "经理": ["edit_config", "view_report", "trigger_analysis"]
+      }
+    },
+    "governance_rules": [
+      "评论数据每日 06:00 自动更新",
+      "VOC 分析报告每周一 09:00 生成",
+      "权限变更需经理审批"
+    ],
+    "generated_at": "2026-07-04T00:00:00+08:00"
+  }
+}

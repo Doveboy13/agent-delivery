@@ -1,0 +1,49 @@
+{
+  "step_id": "step3",
+  "title": "工作台与 VOC 分析",
+  "skill_id": "workspace",
+  "ui_component": "static/step3_workspace.html",
+  "required_role": "viewer",
+  "description": "展示任务列表与可用 Skill，支持触发 VOC 评论分析",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "company_id": {"type": "string"},
+      "role": {"type": "string"}
+    },
+    "required": ["company_id"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "title": {"type": "string"},
+            "status": {"type": "string"},
+            "due_date": {"type": "string"}
+          }
+        }
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "name": {"type": "string"},
+            "description": {"type": "string"},
+            "available": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "required": ["tasks", "skills"]
+  },
+  "sub_skill_id": "voc_analysis",
+  "mock_data_path": "data/mock/mock_workspace.json",
+  "analysis_mock_data_path": "data/mock/mock_analysis_result.json"
+}

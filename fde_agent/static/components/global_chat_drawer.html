@@ -1,0 +1,22 @@
+<section class="component chat">
+  <div class="hero">
+    <span class="tag accent">Global Memory</span>
+    <h2>FDE Agent</h2>
+    <p>读取企业画像、AI 开荒包、知识库、当前页面和已发布 Skills。员工可以直接问问题，也可以让它调用可用 Skill。</p>
+  </div>
+  <div class="chat-messages">
+    {{chat_messages}}
+  </div>
+  <div class="split-line"></div>
+  <div class="two-col">
+    <div>
+      <strong>当前可用能力</strong>
+      <div class="chips">{{available_skills}}</div>
+    </div>
+    <div>
+      <strong>上下文来源</strong>
+      <p>{{memory_scope}}</p>
+    </div>
+  </div>
+</section>
+

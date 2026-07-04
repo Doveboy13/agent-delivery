@@ -1,0 +1,20 @@
+<section class="component">
+  <div class="hero">
+    <span class="tag accent">04 AI PARSING</span>
+    <h1>AI 正在解析公司资料</h1>
+    <p>动态展示 AI 运行到哪一步：读取文件、抽取业务事实、识别岗位、生成企业画像、整理知识库与 Skill 候选。</p>
+  </div>
+  <div class="progress-track"><div class="progress-fill" style="--progress: {{analysis_progress}}%;"></div></div>
+  <div class="split-line"></div>
+  <div class="two-col">
+    <div class="card">
+      <h3>运行步骤</h3>
+      <div class="list">{{analysis_steps}}</div>
+    </div>
+    <div class="card">
+      <h3>运行日志</h3>
+      <div class="list">{{analysis_logs}}</div>
+    </div>
+  </div>
+</section>
+

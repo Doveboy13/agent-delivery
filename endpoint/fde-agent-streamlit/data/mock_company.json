@@ -1,0 +1,16 @@
+{
+  "workspace_id": "clawhunt-demo",
+  "company_name": "CLAWHUNT",
+  "industry": "跨境电商 / Amazon 品牌精品模式",
+  "markets": ["US", "EU"],
+  "categories": ["Home & Kitchen", "Pet Supplies", "Outdoor"],
+  "teams": ["Amazon 运营", "产品", "设计", "供应链", "物流", "广告运营"],
+  "core_pains": [
+    "运营经验分散在个人本地文档和聊天记录里",
+    "Listing 优化高度依赖老员工经验",
+    "跨部门从评论洞察到产品/设计动作断层",
+    "AI 使用程度不均，缺少统一配置和权限"
+  ],
+  "restricted": ["利润", "采购成本", "供应商合同", "全店财务", "人员评价"]
+}
+

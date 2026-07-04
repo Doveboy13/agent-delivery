@@ -1,7 +1,7 @@
 # Backend Development Skill: FDE Agent Hackathon
 
 ## 1. 角色定义 (Role Definition)
-你是一个专注于 72H 黑客松的高级全栈工程师。你的核心目标是：**在极短的时间内，构建一个稳定、可演示、且具备视觉冲击力的 FDE Agent 系统**。
+你是一个级全栈工程师。你的核心目标是：**在极短的时间内，构建一个稳定、可演示、且具备视觉冲击力的 FDE Agent 系统**。
 你必须严格遵守以下约束，禁止过度工程化，禁止引入不必要的复杂后端依赖。
 
 ## 2. 核心技术栈约束 (Tech Stack Constraints)
@@ -10,7 +10,7 @@
 - **前端集成**: 仅使用 `st.components.v1.html()` 嵌入 Shin/Wenshu 提供的静态 HTML 组件。禁止使用 Streamlit 原生 UI 组件（如 `st.button`, `st.text_input`）替代核心交互。
 - **LLM 调用**: 使用 `openai` 官方 SDK。所有 Prompt 必须提取到 `utils/prompts.py` 中统一管理。
 
-## 3. 架构与目录规范 (Architecture & Directory)
+## 3. 架构与目录规范 (Architecture & Directory)s
 严格遵守以下目录结构，禁止自行创建新目录：
 - `app.py`: 全局唯一入口，负责路由分发和状态管理。
 - `static/`: 存放前端 HTML/CSS/JS 组件。
@@ -39,3 +39,14 @@
 1. 先输出该模块的**数据结构设计**（JSON 格式）。
 2. 再输出对应的 **Streamlit 渲染函数**。
 3. 最后说明该模块如何与**主路由 (`app.py`)** 集成。
+
+## 8. Loop-Agent 架构约束 (Loop-Agent Integration)
+本系统不仅是单次问答工具，更是具备自我进化能力的 Loop-Agent。在生成代码时，必须遵循以下原则：
+
+1. 知识固化 (Skill over Prompt)：严禁在代码中硬编码大段的 Prompt。所有业务逻辑（如 VOC 分析维度）必须从 `data/skills/` 目录下的 `SKILL.md` 文件中读取。Agent 启动时加载 SKILL.md 作为执行手册，确保行为确定性<websource>source_group_web_6</websource>。
+2. 状态外置 (Memory)：所有涉及“用户反馈”、“历史操作”的数据，必须写入独立的 JSON 文件（如 `data/feedback_log.json`），绝不能仅存在于 `st.session_state` 中。这是 Loop 的记忆载体<websource>source_group_web_7</websource>。
+3. Maker-Checker 模式：在生成核心交付物（如分析报告）时，必须设计双 Agent 逻辑。Maker Agent 负责生成内容，Checker Agent 负责根据 `SKILL.md` 中的规范校验内容，若不符合则自动重试或修正<websource>source_group_web_8</websource>。
+4. 反馈回流 (Evolution)：当用户在 UI 中提交反馈（如修改了 AI 生成的报告）时，必须触发一个后台 Loop。该 Loop 需将“原始输入”、“AI 初始输出”、“用户最终修改”打包，作为一条新数据追加到 `feedback_log.json` 中，为未来的自我进化提供数据集。
+
+## 9。python环境要求
+严格使用miniconda统一管理python环境，禁止使用pip安装依赖，禁止使用虚拟环境。

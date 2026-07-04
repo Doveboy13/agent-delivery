@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "ai",
+      "text": "我是 CLAWHUNT FDE Agent，有什么可以帮你？我已经读取企业画像、开荒包、知识库和已发布 Skills。"
+    },
+    {
+      "role": "user",
+      "text": "第一阶段应该先跑什么？"
+    },
+    {
+      "role": "ai",
+      "text": "建议先跑 Amazon 运营的 VOC 评论洞察，因为它能同时服务产品、Listing、客服和设计 Brief。"
+    }
+  ]
+}
+

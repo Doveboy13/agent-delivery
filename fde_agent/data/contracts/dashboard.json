@@ -1,0 +1,8 @@
+{
+  "stage_id": "dashboard",
+  "title": "管理总览",
+  "skill_id": "workspace",
+  "required_role": "admin",
+  "description": "管理员视角的发布状态、员工使用情况、Skill 版本与反馈闭环总览",
+  "components": []
+}

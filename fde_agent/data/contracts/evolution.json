@@ -1,0 +1,10 @@
+{
+  "stage_id": "evolution",
+  "title": "进化补给站",
+  "skill_id": "voc_analysis",
+  "required_role": "manager",
+  "description": "反馈审核队列 + Skill 版本升级管理（Loop-Agent 进化闭环的可视入口）",
+  "components": [
+    {"component": "evolution_station.html", "purpose": "反馈队列展示 + 版本变更日志"}
+  ]
+}

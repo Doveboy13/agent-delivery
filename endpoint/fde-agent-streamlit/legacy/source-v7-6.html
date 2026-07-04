@@ -1,0 +1,3516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FDE Agent · 企业 AI 开荒师 V7.5</title>
+  <style>
+    :root {
+      --bg: #070b10;
+      --panel: #101720;
+      --panel-2: #151f2b;
+      --panel-3: #1b2734;
+      --line: rgba(148, 163, 184, .18);
+      --line-strong: rgba(0, 224, 194, .44);
+      --text: #f7fbff;
+      --muted: #a5afbc;
+      --faint: #657180;
+      --accent: #00e0c2;
+      --accent-2: #35ef9f;
+      --blue: #74a7ff;
+      --yellow: #f5c45d;
+      --green: #54df98;
+      --danger: #ff7369;
+      --radius: 8px;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Microsoft YaHei UI", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    }
+
+    body[data-mode="light"] {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-2: #eef3f8;
+      --panel-3: #e7eef5;
+      --line: rgba(15, 23, 42, .14);
+      --text: #111827;
+      --muted: #52606d;
+      --faint: #7b8794;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(0, 224, 194, .08), transparent 30%),
+        linear-gradient(180deg, #070b10 0%, #091019 68%, #070b10 100%);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    body[data-mode="light"] {
+      background: linear-gradient(180deg, #fbfdff 0%, #edf3f8 100%);
+    }
+
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      transform: none !important;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid rgba(0, 224, 194, .75);
+      outline-offset: 2px;
+    }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    p { color: var(--muted); line-height: 1.65; }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, .065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .065) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, black, rgba(0,0,0,.7), transparent);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 292px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 20px 16px;
+      border-right: 1px solid var(--line);
+      background: rgba(7, 11, 16, .86);
+      backdrop-filter: blur(18px);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 0; height: 0; }
+
+    body[data-mode="light"] .sidebar,
+    body[data-mode="light"] .topbar,
+    body[data-mode="light"] .toast,
+    body[data-mode="light"] .drawer {
+      background: rgba(248, 251, 255, .9);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+      padding: 4px 2px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      color: #04251f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font: 800 20px/1 var(--mono);
+      box-shadow: 0 0 0 6px rgba(0, 224, 194, .08), 0 18px 48px rgba(0, 224, 194, .2);
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      margin-top: 7px;
+      color: var(--faint);
+      font: 12px/1 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .context-card {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .72);
+      text-align: left;
+    }
+
+    body[data-mode="light"] .context-card,
+    body[data-mode="light"] .card,
+    body[data-mode="light"] .panel,
+    body[data-mode="light"] .nav-item,
+    body[data-mode="light"] .step-page,
+    body[data-mode="light"] .choice-card,
+    body[data-mode="light"] .data-tile,
+    body[data-mode="light"] .upload-card,
+    body[data-mode="light"] .role-card,
+    body[data-mode="light"] .metric-card,
+    body[data-mode="light"] .tab-panel,
+    body[data-mode="light"] .item-row {
+      background: rgba(255, 255, 255, .9);
+    }
+
+    .context-card .label {
+      color: var(--faint);
+      font: 11px/1.2 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .context-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    .context-card p {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .nav-section {
+      margin: 18px 0 8px;
+      color: var(--faint);
+      font: 11px/1 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-list { display: grid; gap: 6px; }
+
+    .nav-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      min-height: 48px;
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--text);
+      border-color: rgba(0, 224, 194, .35);
+      background: rgba(0, 224, 194, .08);
+      transform: translateY(-1px);
+    }
+
+    .nav-ico {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--accent);
+      background: rgba(0, 224, 194, .08);
+      border: 1px solid rgba(0, 224, 194, .2);
+      font: 800 11px/1 var(--mono);
+    }
+
+    .nav-item span:last-child {
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .sidebar-foot {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font: 12px/1.7 var(--mono);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(0, 224, 194, .6);
+    }
+
+    .main { min-width: 0; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 76px;
+      padding: 18px 34px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 16, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar h1 {
+      margin-top: 6px;
+      font-size: 21px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .kicker {
+      color: var(--accent);
+      font: 12px/1.2 var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .screen {
+      padding: 30px 34px 64px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .workspace-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(17, 24, 33, .64);
+      margin-left: auto;
+    }
+
+    body[data-mode="light"] .workspace-switch {
+      background: rgba(255, 255, 255, .82);
+    }
+
+    .workspace-tab {
+      min-height: 34px;
+      padding: 7px 13px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .workspace-tab.active {
+      color: #04251f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+    }
+
+    body[data-mode="light"] .workspace-tab.active {
+      color: #04251f;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(21, 31, 43, .88);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(0, 224, 194, .42);
+    }
+
+    .btn.primary {
+      color: #04251f;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 900;
+    }
+
+    .btn.ghost { background: transparent; }
+    .btn.small { min-height: 30px; padding: 6px 10px; font-size: 12px; }
+
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .page-head h2 {
+      margin-top: 10px;
+      font-size: 30px;
+      line-height: 1.12;
+    }
+
+    .page-head p {
+      max-width: 760px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .card, .panel, .step-page, .choice-card, .data-tile, .upload-card, .role-card, .metric-card, .tab-panel, .item-row {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .82);
+      box-shadow: 0 1px 0 rgba(255,255,255,.03) inset;
+    }
+
+    .card, .panel, .tab-panel { padding: 18px; }
+    .panel + .panel { margin-top: 14px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .38fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-main {
+      min-height: 285px;
+      padding: 28px;
+      border: 1px solid rgba(0, 224, 194, .25);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .12), transparent 46%),
+        rgba(17, 24, 33, .82);
+    }
+
+    body[data-mode="light"] .hero-main {
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .1), transparent 50%),
+        rgba(255, 255, 255, .92);
+    }
+
+    .hero-main h2 {
+      max-width: 780px;
+      margin-top: 12px;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    .hero-main p {
+      max-width: 820px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .status-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .72);
+    }
+
+    body[data-mode="light"] .status-card { background: rgba(255, 255, 255, .9); }
+
+    .status-card small,
+    .data-tile small,
+    .metric-card small {
+      display: block;
+      color: var(--faint);
+      font: 11px/1.2 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .status-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 20px;
+    }
+
+    .status-card p {
+      margin-top: 7px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 18px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .56);
+    }
+
+    body[data-mode="light"] .stepper { background: rgba(255, 255, 255, .72); }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(148, 163, 184, .06);
+      font-size: 12px;
+    }
+
+    .step-chip.done {
+      color: var(--green);
+      border-color: rgba(84, 223, 152, .3);
+    }
+
+    .step-chip.active {
+      color: var(--accent);
+      border-color: rgba(0, 224, 194, .45);
+      background: rgba(0, 224, 194, .09);
+    }
+
+    .num {
+      color: inherit;
+      font: 800 11px/1 var(--mono);
+    }
+
+    .step-page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .step-page.wide { max-width: 1120px; }
+
+    .step-title {
+      margin-bottom: 22px;
+    }
+
+    .step-title h2 {
+      margin-top: 10px;
+      font-size: 30px;
+      line-height: 1.12;
+    }
+
+    .step-title p {
+      max-width: 720px;
+      margin-top: 10px;
+    }
+
+    .choice-grid,
+    .upload-grid,
+    .metric-grid,
+    .role-grid,
+    .module-grid,
+    .data-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .upload-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .choice-card,
+    .upload-card,
+    .role-card,
+    .metric-card,
+    .data-tile {
+      padding: 16px;
+      text-align: left;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .choice-card {
+      min-height: 176px;
+    }
+
+    .choice-card:hover,
+    .choice-card.active,
+    .upload-card:hover,
+    .upload-card.active,
+    .role-card:hover,
+    .role-card.active {
+      border-color: rgba(0, 224, 194, .45);
+      background: rgba(0, 224, 194, .075);
+      transform: translateY(-1px);
+    }
+
+    .icon-box {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 224, 194, .26);
+      border-radius: 12px;
+      color: var(--accent);
+      background: rgba(0, 224, 194, .08);
+      font: 850 13px/1 var(--mono);
+    }
+
+    .choice-card h3,
+    .upload-card h3,
+    .role-card h3,
+    .metric-card h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .choice-card p,
+    .upload-card p,
+    .role-card p,
+    .metric-card p {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .tag, .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      min-height: 24px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(148, 163, 184, .06);
+      font: 11px/1.1 var(--mono);
+    }
+
+    .tag.accent { color: var(--accent); border-color: rgba(0, 224, 194, .4); background: rgba(0, 224, 194, .08); }
+    .tag.blue { color: var(--blue); border-color: rgba(116, 167, 255, .38); }
+    .tag.good { color: var(--green); border-color: rgba(84, 223, 152, .36); }
+    .tag.warn { color: var(--yellow); border-color: rgba(245, 196, 93, .42); }
+
+    .form-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .question-block {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .28);
+    }
+
+    body[data-mode="light"] .question-block { background: rgba(241, 245, 249, .8); }
+
+    .question-block h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option {
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(148, 163, 184, .06);
+    }
+
+    .option.active {
+      color: var(--accent);
+      border-color: rgba(0, 224, 194, .45);
+      background: rgba(0, 224, 194, .09);
+    }
+
+    .custom-answer,
+    .edit-area,
+    .skill-input,
+    .chat-input {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      background: rgba(7, 11, 16, .34);
+      resize: vertical;
+      outline: none;
+    }
+
+    body[data-mode="light"] .custom-answer,
+    body[data-mode="light"] .edit-area,
+    body[data-mode="light"] .skill-input,
+    body[data-mode="light"] .chat-input {
+      background: rgba(255, 255, 255, .86);
+    }
+
+    .custom-answer:focus,
+    .edit-area:focus,
+    .skill-input:focus,
+    .chat-input:focus {
+      border-color: rgba(0, 224, 194, .55);
+      box-shadow: 0 0 0 3px rgba(0, 224, 194, .1);
+    }
+
+    .dropzone {
+      display: grid;
+      place-items: center;
+      min-height: 170px;
+      margin-bottom: 18px;
+      border: 1px dashed rgba(0, 224, 194, .38);
+      border-radius: var(--radius);
+      background: rgba(0, 224, 194, .05);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .dropzone:hover {
+      border-color: rgba(0, 224, 194, .62);
+      background: rgba(0, 224, 194, .08);
+      transform: translateY(-1px);
+    }
+
+    .dropzone strong { display: block; margin-bottom: 8px; font-size: 20px; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .empty-state {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .82);
+      text-align: center;
+    }
+
+    body[data-mode="light"] .empty-state { background: rgba(255, 255, 255, .92); }
+
+    .empty-state h3 {
+      margin: 12px 0 10px;
+      font-size: 24px;
+    }
+
+    .empty-state p {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .progress-row,
+    .item-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      background: rgba(7, 11, 16, .3);
+    }
+
+    body[data-mode="light"] .progress-row { background: rgba(241, 245, 249, .85); }
+
+    .progress-row.active {
+      border-color: rgba(0, 224, 194, .55);
+      background:
+        linear-gradient(90deg, rgba(0, 224, 194, .12), transparent 56%),
+        rgba(7, 11, 16, .42);
+      box-shadow: 0 0 28px rgba(0, 224, 194, .08);
+    }
+
+    .progress-row.pending { opacity: .58; }
+
+    .activity-log {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .log-line {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      background: rgba(7, 11, 16, .28);
+      font: 12px/1.5 var(--mono);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(0, 224, 194, .55);
+      animation: pulseDot 1.35s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(0, 224, 194, .55); }
+      70% { box-shadow: 0 0 0 9px rgba(0, 224, 194, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 224, 194, 0); }
+    }
+
+    .progress-row .badge {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: #04251f;
+      background: var(--accent);
+      font: 900 12px/1 var(--mono);
+    }
+
+    .bar {
+      overflow: hidden;
+      height: 8px;
+      margin-top: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, .15);
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .data-tile {
+      min-height: 98px;
+    }
+
+    .data-tile strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .module-card {
+      min-height: 180px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--module-color, var(--accent));
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .82);
+      color: var(--text);
+      text-align: left;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    body[data-mode="light"] .module-card { background: rgba(255, 255, 255, .9); }
+
+    .module-card h3 { margin: 12px 0 8px; font-size: 17px; }
+    .module-card p { font-size: 13px; line-height: 1.55; }
+    .module-card .count { margin-top: 18px; font: 900 28px/1 var(--mono); }
+    .module-card:hover,
+    .module-card.active {
+      border-color: rgba(0, 224, 194, .45);
+      background: rgba(0, 224, 194, .07);
+      transform: translateY(-1px);
+    }
+
+    .detail-panel {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .78);
+    }
+
+    body[data-mode="light"] .detail-panel { background: rgba(255, 255, 255, .9); }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .detail-head h3 {
+      margin: 8px 0 8px;
+      font-size: 24px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .7fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .mini-row {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .26);
+    }
+
+    body[data-mode="light"] .mini-row { background: rgba(241, 245, 249, .8); }
+
+    .mini-row strong { display: block; font-size: 14px; }
+    .mini-row p { margin-top: 4px; font-size: 12px; line-height: 1.45; }
+    .mini-row .badge {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: #04251f;
+      background: var(--accent);
+      font: 900 11px/1 var(--mono);
+    }
+
+    .run-card {
+      padding: 18px;
+      border: 1px solid rgba(0, 224, 194, .28);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .1), transparent 46%),
+        rgba(17, 24, 33, .82);
+    }
+
+    body[data-mode="light"] .run-card {
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .08), transparent 50%),
+        rgba(255, 255, 255, .92);
+    }
+
+    .run-card h3 {
+      margin: 10px 0 8px;
+      font-size: 22px;
+    }
+
+    .result-box {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-row {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .28);
+    }
+
+    body[data-mode="light"] .result-row { background: rgba(241, 245, 249, .82); }
+    .result-row strong { display: block; margin-bottom: 5px; font-size: 14px; }
+
+    .understanding-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .28);
+    }
+
+    body[data-mode="light"] .understanding-card { background: rgba(255, 255, 255, .82); }
+
+    .understanding-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .understanding-card h3 { margin: 6px 0 8px; font-size: 18px; }
+
+    .detail-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .detail-list li {
+      margin-left: 18px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .skill-console {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .skill-card {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .28);
+    }
+
+    .report-panel {
+      min-height: 360px;
+      padding: 18px;
+      border: 1px solid rgba(0, 224, 194, .28);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .08), transparent 48%),
+        rgba(17, 24, 33, .82);
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      min-width: 138px;
+      box-shadow: var(--shadow);
+    }
+
+    .chat-drawer {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 35;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      width: min(420px, calc(100vw - 36px));
+      border: 1px solid rgba(0, 224, 194, .26);
+      border-radius: 22px;
+      background: rgba(10, 15, 22, .96);
+      box-shadow: var(--shadow);
+      transform: translateX(calc(100% + 30px));
+      transition: transform .2s ease;
+      overflow: hidden;
+    }
+
+    .chat-drawer.open { transform: translateX(0); }
+
+    body[data-mode="light"] .chat-drawer { background: rgba(255, 255, 255, .96); }
+
+    .chat-head,
+    .chat-foot {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chat-foot { border-top: 1px solid var(--line); border-bottom: 0; }
+
+    .chat-body {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .chat-message {
+      max-width: 92%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(7, 11, 16, .34);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .chat-message.user {
+      justify-self: end;
+      color: var(--text);
+      border-color: rgba(0, 224, 194, .34);
+      background: rgba(0, 224, 194, .08);
+    }
+
+    .evolution-timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .dashboard-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .72fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .control-tower {
+      padding: 22px;
+      border: 1px solid rgba(0, 224, 194, .28);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .11), transparent 48%),
+        rgba(17, 24, 33, .82);
+    }
+
+    body[data-mode="light"] .control-tower {
+      background:
+        linear-gradient(135deg, rgba(0, 224, 194, .08), transparent 50%),
+        rgba(255, 255, 255, .92);
+    }
+
+    .control-tower h3 {
+      margin: 10px 0 8px;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .impact-card {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .24);
+    }
+
+    body[data-mode="light"] .impact-card { background: rgba(241, 245, 249, .82); }
+    .impact-card strong { display: block; margin-top: 6px; font: 900 24px/1 var(--mono); }
+
+    .rank-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .24);
+    }
+
+    body[data-mode="light"] .rank-row { background: rgba(241, 245, 249, .82); }
+    .rank-row strong { display: block; font-size: 14px; }
+    .rank-row p { margin-top: 3px; font-size: 12px; line-height: 1.35; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 24, 33, .52);
+      overflow-x: auto;
+    }
+
+    body[data-mode="light"] .tabs { background: rgba(255, 255, 255, .72); }
+
+    .tab {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-color: rgba(0, 224, 194, .38);
+      background: rgba(0, 224, 194, .08);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .55fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--faint);
+      font: 11px/1.2 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .context-pack-shell {
+      display: grid;
+      grid-template-columns: 278px minmax(0, 1fr) 292px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .pack-tree,
+    .memory-doc,
+    .memory-side {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 11, 16, .28);
+    }
+
+    body[data-mode="light"] .pack-tree,
+    body[data-mode="light"] .memory-doc,
+    body[data-mode="light"] .memory-side {
+      background: rgba(248, 251, 255, .9);
+    }
+
+    .pack-tree {
+      padding: 14px;
+      position: sticky;
+      top: 94px;
+    }
+
+    .tree-title,
+    .doc-kicker {
+      color: var(--faint);
+      font: 800 11px/1.2 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .tree-root {
+      margin-top: 10px;
+      color: var(--text);
+      font: 800 13px/1.3 var(--mono);
+    }
+
+    .tree-group {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tree-folder {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font: 800 12px/1.2 var(--mono);
+    }
+
+    .tree-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 32px;
+      padding: 7px 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      font: 700 12px/1.2 var(--mono);
+    }
+
+    .tree-item:hover,
+    .tree-item.active {
+      color: var(--accent);
+      border-color: rgba(0, 224, 194, .32);
+      background: rgba(0, 224, 194, .08);
+    }
+
+    .tree-item small {
+      color: var(--faint);
+      font: 700 10px/1 var(--mono);
+    }
+
+    .memory-doc {
+      padding: 20px;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .doc-path {
+      color: var(--accent);
+      font: 800 12px/1.2 var(--mono);
+      word-break: break-all;
+    }
+
+    .doc-title {
+      margin-top: 18px;
+    }
+
+    .doc-title h3 {
+      margin-top: 8px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .doc-title p {
+      max-width: 780px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .doc-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .doc-section h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .doc-section ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 13px;
+    }
+
+    .doc-section li + li { margin-top: 4px; }
+
+    .fact-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .fact-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 12px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .025);
+    }
+
+    body[data-mode="light"] .fact-row {
+      background: rgba(241, 245, 249, .72);
+    }
+
+    .fact-row small {
+      color: var(--faint);
+      font: 800 11px/1.4 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .fact-row strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .file-tree-code {
+      overflow: auto;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .04);
+      font: 12px/1.55 var(--mono);
+      white-space: pre;
+    }
+
+    body[data-mode="light"] .file-tree-code {
+      background: rgba(241, 245, 249, .78);
+    }
+
+    .memory-side {
+      padding: 14px;
+    }
+
+    .side-block + .side-block {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .side-block h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .source-card {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .source-card + .source-card { margin-top: 8px; }
+    body[data-mode="light"] .source-card { background: rgba(241, 245, 249, .72); }
+    .source-card strong { display: block; font-size: 12px; line-height: 1.35; }
+    .source-card p { margin-top: 5px; font-size: 11px; line-height: 1.45; }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 5px 9px;
+      border: 1px solid rgba(148, 163, 184, .22);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .035);
+      font: 800 11px/1 var(--mono);
+    }
+
+    .chip.accent {
+      color: var(--accent);
+      border-color: rgba(0, 224, 194, .38);
+      background: rgba(0, 224, 194, .08);
+    }
+
+    .chip.warn {
+      color: var(--yellow);
+      border-color: rgba(245, 196, 93, .38);
+      background: rgba(245, 196, 93, .08);
+    }
+
+    .memory-note {
+      padding: 12px;
+      border: 1px solid rgba(245, 196, 93, .28);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(245, 196, 93, .06);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .doc-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      max-width: 360px;
+      padding: 12px 14px;
+      border: 1px solid rgba(0, 224, 194, .45);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(9, 14, 21, .96);
+      box-shadow: 0 22px 70px rgba(0,0,0,.35);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .16s ease, transform .16s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1160px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero, .split, .detail-grid, .dashboard-hero, .context-pack-shell, .skill-console { grid-template-columns: 1fr; }
+      .pack-tree { position: static; }
+      .choice-grid, .module-grid, .metric-grid, .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .screen, .topbar { padding-left: 18px; padding-right: 18px; }
+      .topbar, .page-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .choice-grid, .upload-grid, .metric-grid, .role-grid, .summary-grid, .module-grid, .data-grid, .nav-list, .impact-grid, .doc-grid-two, .report-grid {
+        grid-template-columns: 1fr;
+      }
+      .fact-row { grid-template-columns: 1fr; }
+      .hero-main h2 { font-size: 28px; }
+      .page-head h2, .step-title h2 { font-size: 25px; }
+      .progress-row, .item-row { grid-template-columns: 36px minmax(0, 1fr); }
+      .progress-row .tag, .item-row .tag { grid-column: 2; width: fit-content; }
+    }
+  </style>
+</head>
+<body data-mode="dark">
+  <div class="grid-bg"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-name">FDE Agent</div>
+          <div class="brand-sub">企业 AI 开荒师</div>
+        </div>
+      </div>
+
+      <button class="context-card" data-action="open-home">
+        <div class="label">当前企业</div>
+        <strong>CLAWHUNT</strong>
+        <p>跨境电商品牌 · Amazon / TikTok / APP · 知识库完整度 82%</p>
+        <div class="tag-row">
+          <span class="tag accent">AI 开荒</span>
+          <span class="tag blue">Amazon</span>
+        </div>
+      </button>
+
+      <div id="sideNav"></div>
+
+      <div class="sidebar-foot">
+        <div><span class="dot"></span>AI 服务 · 已连接</div>
+        <div>企业知识库 · 126 条上下文</div>
+        <div>工作台 · 已发布</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div id="topKicker" class="kicker">HOME</div>
+          <h1 id="topTitle">首页</h1>
+        </div>
+        <div id="workspaceSwitch" class="workspace-switch"></div>
+        <div class="top-actions" id="topActions"></div>
+      </header>
+      <section id="screen" class="screen"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="chatRoot"></div>
+
+  <script>
+    const workspaces = [
+      { id: "setup", label: "AI 开荒配置", desc: "从资料到启动包" },
+      { id: "workbench", label: "企业 AI 工作台", desc: "岗位能力已发布" }
+    ];
+
+    const navByWorkspace = {
+      setup: [
+        { label: "启动流程", items: [
+          { id: "home", icon: "ST", label: "配置首页" },
+          { id: "setup-sources", icon: "IN", label: "企业资料", step: 2 },
+          { id: "setup-analysis", icon: "AI", label: "AI 解析", step: 3 },
+          { id: "setup-confirm", icon: "CU", label: "企业理解", step: 4 },
+          { id: "setup-package", icon: "PK", label: "企业 AI 落地开荒包", step: 5 },
+          { id: "setup-publish", icon: "PB", label: "发布确认", step: 6 }
+        ]}
+      ],
+      workbench: [
+        { label: "总览", items: [
+          { id: "ai-overview", icon: "OV", label: "AI 落地总览" }
+        ]},
+        { label: "AI 资产", items: [
+          { id: "knowledge", icon: "KB", label: "企业知识库" },
+          { id: "digital-employees", icon: "AG", label: "数字员工" },
+          { id: "mcp", icon: "MC", label: "MCP 连接" },
+          { id: "evolution", icon: "EV", label: "进化补给站" }
+        ]},
+        { label: "系统", items: [
+          { id: "settings", icon: "ST", label: "设置" }
+        ]}
+      ]
+    };
+
+    const steps = [
+      { id: "industry", label: "选择行业" },
+      { id: "basics", label: "基础信息" },
+      { id: "sources", label: "上传资料" },
+      { id: "analysis", label: "AI 解析" },
+      { id: "confirm", label: "确认理解" },
+      { id: "package", label: "生成方案" },
+      { id: "publish", label: "发布确认" }
+    ];
+
+    const industries = [
+      { id: "cross", code: "CB", name: "跨境电商", desc: "Amazon / TikTok Shop / Walmart / 独立站", available: true },
+      { id: "manufacturing", code: "MF", name: "制造外贸", desc: "询盘、报价、质检、交付协同", available: false },
+      { id: "local", code: "LC", name: "本地生活", desc: "门店、客服、到店、复购", available: false },
+      { id: "education", code: "ED", name: "教育培训", desc: "招生、教务、课程、续费", available: false },
+      { id: "service", code: "BS", name: "企业服务", desc: "销售、交付、客服、续约", available: false },
+      { id: "health", code: "HC", name: "医疗健康", desc: "咨询、随访、资料整理", available: false }
+    ];
+
+    const questions = [
+      { id: "mode", title: "你们更接近哪种经营模式？", options: ["品牌精品", "铺货", "品牌 + 多平台", "代运营 / 服务商", "其他"] },
+      { id: "platform", title: "当前最重要的平台是？", options: ["Amazon 为主", "Amazon + TikTok", "Amazon + Walmart", "多平台同步", "其他"] },
+      { id: "team", title: "第一阶段希望覆盖哪些团队？", options: ["运营、产品、设计、供应链、物流", "只先做运营", "运营 + 广告", "运营 + 客服", "其他"] },
+      { id: "goal", title: "你最希望 AI 先解决什么？", options: ["沉淀岗位经验", "降低新人上手成本", "提升运营分析效率", "让管理层看到使用效果", "其他"] },
+      { id: "permission", title: "权限上最需要注意什么？", options: ["岗位分级", "部门负责人看全量", "运营只看自己链接", "负责人最终审核", "其他"] }
+    ];
+
+    const sourceTypes = [
+      { id: "meeting", name: "会议纪要 / 复盘", desc: "帮助 AI 理解真实经营判断和项目背景。", count: "26 篇" },
+      { id: "weekly", name: "日报 / 周报 / 月报", desc: "识别岗位节奏、汇报格式和常见问题。", count: "34 份" },
+      { id: "org", name: "员工架构表", desc: "识别部门、岗位、负责人和权限层级。", count: "3 张" },
+      { id: "sop", name: "岗位 SOP", desc: "拆解为岗位能力、Agent 和工作台入口。", count: "18 份" },
+      { id: "listing", name: "产品资料 / Listing", desc: "理解产品线、卖点、素材需求和运营目标。", count: "42 条" },
+      { id: "feedback", name: "评论 / 客服反馈", desc: "沉淀用户声音、质量问题和产品改进线索。", count: "待补" }
+    ];
+
+    const packageModules = [
+      { id: "brain", name: "企业知识库", label: "知识库", count: "126", color: "#54df98", desc: "业务画像、产品线、岗位经验、术语和资料证据。" },
+      { id: "roles", name: "岗位工作台", label: "Roles", count: "7", color: "#00e0c2", desc: "按岗位发布员工可见的 AI 工作入口。" },
+      { id: "agents", name: "数字员工", label: "Agents", count: "12", color: "#74a7ff", desc: "把多个 Skills 组合成可执行的岗位助手。" },
+      { id: "skills", name: "AI 能力", label: "Skills", count: "28", color: "#a98cff", desc: "可单独调用，也可被数字员工组合调用。" },
+      { id: "mcp", name: "数据连接与权限", label: "MCP + 权限", count: "6", color: "#f5c45d", desc: "连接平台、ERP、文档和网页数据，并按角色限制。" }
+    ];
+
+    const packageDetails = {
+      brain: {
+        title: "企业知识库",
+        summary: "把散落资料整理成一套可被员工工作台调用的企业知识。",
+        items: [
+          ["业务画像", "品牌精品模式、Amazon 主阵地、产品线与团队分工。"],
+          ["证据索引", "会议纪要、周报、SOP、Listing 样例都能追溯来源。"],
+          ["待补清单", "客服工单、广告搜索词、供应链异常记录会被标记为后续补充项。"]
+        ],
+        outcome: "后续每个 Agent 和 Skill 都能读取相同的企业背景，避免答案泛泛而谈。"
+      },
+      roles: {
+        title: "岗位工作台",
+        summary: "按岗位把 AI 能力拆到员工真正会点击的位置。",
+        items: [
+          ["Amazon 运营", "Listing 优化、运营复盘、竞品监控、关键词机会。"],
+          ["产品开发", "新品机会、VOC 归因、卖点定义、产品反馈闭环。"],
+          ["设计 / 供应链 / 物流", "图片 Brief、备货风险、库存健康和异常处理。"]
+        ],
+        outcome: "负责人勾选真实岗位后，即可发布给员工试用。"
+      },
+      agents: {
+        title: "数字员工 Agent",
+        summary: "把多个 Skills 组合成一个员工能理解的工作助手。",
+        items: [
+          ["VOC 评论洞察助手", "组合评论归因、产品反馈、Listing 建议和图片 Brief。"],
+          ["运营复盘助手", "组合销售、广告、库存、周报和行动建议。"],
+          ["新品机会分析员", "组合市场、评论、竞品与产品资料。"]
+        ],
+        outcome: "员工不需要理解底层工具，只需要选择自己的工作助手。"
+      },
+      skills: {
+        title: "AI 能力 Skills",
+        summary: "保留单项能力入口，适合员工单独调用、评分和复盘。",
+        items: [
+          ["Listing 优化", "基于产品资料、关键词、竞品网页和评论证据输出建议。"],
+          ["运营周报生成", "把销售、广告、库存和动作记录整理成周报。"],
+          ["图片 Brief 生成", "把卖点、评论和竞品视觉拆成设计任务。"]
+        ],
+        outcome: "每个 Skill 都能统计调用次数、评分和低分反馈。"
+      },
+      mcp: {
+        title: "数据连接与权限",
+        summary: "把企业数据源接入工作台，并按岗位限制可见范围。",
+        items: [
+          ["平台数据", "Amazon SP-API、Ads、领星 / ERP、Sorftime。"],
+          ["资料数据", "飞书 / Excel、会议纪要、周报、SOP 和 Listing 文档。"],
+          ["权限规则", "CEO 看全局，负责人看部门，员工只看自己负责的 ASIN。"]
+        ],
+        outcome: "能力可用但不越权，管理层能看到全局，员工只拿到工作所需数据。"
+      }
+    };
+
+    const roles = [
+      { id: "amazon", name: "Amazon 运营", agents: 2, skills: 6, mcp: 6, desc: "Listing 优化、运营复盘、竞品监控和关键词机会。" },
+      { id: "product", name: "产品开发", agents: 2, skills: 5, mcp: 5, desc: "机会扫描、用户需求提炼、卖点定义和产品反馈闭环。" },
+      { id: "design", name: "平面设计师", agents: 2, skills: 5, mcp: 5, desc: "Listing 图片 Brief、A+ 内容、竞品视觉拆解。" },
+      { id: "supply", name: "供应链", agents: 2, skills: 3, mcp: 3, desc: "备货风险、质量反馈、采购异常和问题闭环。" },
+      { id: "logistics", name: "物流", agents: 2, skills: 3, mcp: 4, desc: "库存健康、FBA 风险、物流异常和补货建议。" },
+      { id: "ads", name: "广告运营", agents: 1, skills: 3, mcp: 4, desc: "广告日报、搜索词收割、否词建议和预算复盘。" }
+    ];
+
+    const workbenchTabs = [
+      { id: "roles", label: "岗位" },
+      { id: "agents", label: "数字员工" },
+      { id: "skills", label: "Skills" },
+      { id: "permissions", label: "权限" },
+      { id: "runtime", label: "直接使用" },
+      { id: "feedback", label: "反馈记录" }
+    ];
+
+    const knowledgeTabs = [
+      { id: "structure", label: "目录结构" },
+      { id: "company", label: "公司画像" },
+      { id: "roles", label: "岗位职责" },
+      { id: "products", label: "产品渠道" },
+      { id: "workflows", label: "运营流程" },
+      { id: "sources", label: "来源证据" },
+      { id: "permissions", label: "权限 / 待确认" }
+    ];
+
+    const knowledgeDocs = {
+      structure: {
+        path: "CLAWHUNT-company-memory/RESOLVER.md",
+        file: "RESOLVER.md",
+        type: "目录说明",
+        status: "已配置",
+        confidence: "91%",
+        title: "CLAWHUNT 企业知识库目录",
+        summary: "CLAWHUNT 的业务线、岗位职责、产品渠道、运营流程、资料来源和权限规则已经整理完成，可供员工工作台里的数字员工和 Skills 调用。",
+        facts: [
+          ["当前企业", "CLAWHUNT，跨境电商品牌公司，覆盖 Amazon、Walmart、TikTok Shop、APP、产品和社媒内容。"],
+          ["启用状态", "企业 AI 工作台已发布，Amazon 运营岗位已可直接调用 Skills。"],
+          ["资料状态", "已整理会议纪要、部门周报、月度复盘、岗位职责、产品资料和 Listing 相关资料。"],
+          ["使用方式", "员工在工作台选择岗位任务，系统自动读取对应知识和已授权数据。"]
+        ],
+        sections: [
+          {
+            title: "企业知识库结构",
+            kind: "tree",
+            code: `CLAWHUNT-company-memory/
+├── AGENTS.md
+├── company_profile.json
+├── RESOLVER.md
+├── brain/
+│   ├── company.md
+│   ├── org-roles.md
+│   ├── products.md
+│   ├── channels.md
+│   ├── workflows.md
+│   ├── data-sources.md
+│   ├── permissions.md
+│   ├── ai-opportunities.md
+│   └── open-questions.md
+└── sources/
+    └── source-index.md`
+          },
+          {
+            title: "当前可用能力",
+            kind: "bullets",
+            items: [
+              "Amazon 运营、产品开发、平面设计、供应链、物流和广告运营已经生成岗位工作台。",
+              "Listing 优化、运营周报、竞品监控、库存健康、图片 Brief 等 Skills 可以被单独调用，也可以由数字员工组合调用。",
+              "知识库中的每条重要结论都保留资料来源，负责人可以继续确认和修正。",
+              "权限规则已经按企业管理员、部门负责人和岗位员工分层。"
+            ]
+          }
+        ],
+        sources: [
+          ["source-index.md", "资料索引", "记录会议纪要、周报、产品资料、岗位表和已整理页面。"],
+          ["周一业务会议纪要", "会议纪要", "用于提取部门协作、运营节奏和待办。"],
+          ["部门周报与月度复盘", "周报 / 复盘", "用于沉淀岗位任务、常见问题和运营动作。"]
+        ],
+        permissions: ["企业管理员", "部门负责人", "岗位员工", "系统只读"],
+        questions: ["客服工单是否本周接入？", "广告搜索词报告由接口读取，还是先由运营上传 CSV？"]
+      },
+      company: {
+        path: "CLAWHUNT-company-memory/brain/company.md",
+        file: "company.md",
+        type: "企业档案",
+        status: "已确认",
+        confidence: "88%",
+        title: "CLAWHUNT 公司画像",
+        summary: "CLAWHUNT 是以跨境电商和智能硬件产品为核心的业务团队，Amazon 是当前主要经营场景，同时运营 TikTok Shop、Walmart、APP、产品开发、社媒内容和 AI 项目。",
+        facts: [
+          ["经营模式", "品牌精品为主，重视 Listing、评论、广告、库存、产品迭代和跨部门协同。"],
+          ["重点渠道", "Amazon 是第一批员工工作台主场景；Walmart、TikTok Shop 和独立站作为扩展渠道。"],
+          ["组织协作", "企业管理员配置工作台，部门负责人审核，岗位员工在自己的工作台执行任务。"],
+          ["AI 目标", "让岗位经验、产品资料、数据连接和权限规则沉淀为员工每天能用的 AI 工作台。"]
+        ],
+        sections: [
+          {
+            title: "企业 AI 工作台当前范围",
+            kind: "bullets",
+            items: [
+              "管理端关注 AI 落地进度、员工使用情况、数字员工数量、MCP 接通状态和知识库质量。",
+              "员工端优先开放 Amazon 运营工作台，覆盖 VOC 评论洞察、Listing 优化、运营周报、竞品监控和关键词机会。",
+              "产品、设计、供应链和物流岗位已生成工作台配置，可按负责人确认结果逐步发布。",
+              "低置信知识会进入待确认列表，负责人确认后再进入员工可用范围。"
+            ]
+          },
+          {
+            title: "公司信息摘要",
+            kind: "facts",
+            rows: [
+              ["业务线", "Amazon / Walmart / TikTok Shop / APP / 产品开发 / 社媒与独立站 / AI 项目"],
+              ["核心产品", "户外智能观察设备、设备管理 App、家用看护设备、配件与内容素材"],
+              ["常见资料", "部门周报、月度复盘、会议纪要、Listing 样例、岗位职责、产品资料"],
+              ["使用边界", "员工工作台只显示完成岗位任务需要的知识和数据，不展示合同、密钥和个人评价"]
+            ]
+          }
+        ],
+        sources: [
+          ["business-lines.md", "业务线资料", "确认 Amazon、TikTok、APP、产品和 AI 项目边界。"],
+          ["company-structure.md", "组织资料", "确认部门口径、岗位和协作关系。"],
+          ["meeting-minutes", "会议纪要", "确认 AI 工作台的实际使用场景。"]
+        ],
+        permissions: ["企业管理员可见全局", "部门负责人可见本部门", "岗位员工只看岗位相关内容"],
+        questions: ["TikTok Shop 是否进入第二批岗位工作台？", "Walmart 是否与 Amazon 运营共用一个工作台？"]
+      },
+      roles: {
+        path: "CLAWHUNT-company-memory/brain/org-roles.md",
+        file: "org-roles.md",
+        type: "岗位配置",
+        status: "已配置",
+        confidence: "86%",
+        title: "岗位职责与 AI 工作台映射",
+        summary: "CLAWHUNT 第一批岗位工作台已覆盖 Amazon 运营、产品开发、平面设计、供应链、物流和广告运营。每个岗位都有对应数字员工、Skills 和数据范围。",
+        facts: [
+          ["岗位数量", "已配置 6 个岗位，当前勾选 5 个岗位进入员工工作台。"],
+          ["权限分层", "企业管理员、部门负责人、岗位员工三层；运营只看自己负责的产品和链接。"],
+          ["数字员工", "一个岗位可以拥有多个数字员工，每个数字员工组合多个 Skills。"],
+          ["反馈闭环", "员工使用 Skills 后提交反馈，低分和可复用经验进入进化补给站。"]
+        ],
+        sections: [
+          {
+            title: "岗位到 AI 能力的映射",
+            kind: "table",
+            headers: ["岗位", "数字员工", "核心 Skills", "默认数据范围"],
+            rows: [
+              ["Amazon 运营", "VOC 评论洞察助手 / Listing 优化助理", "VOC 评论洞察、周报生成、竞品监控、关键词机会、Listing 优化", "负责 ASIN、Amazon 数据、Listing、评论、竞品网页证据"],
+              ["产品开发", "新品机会分析员 / VOC 归因助手", "评论洞察、需求提炼、卖点定义、产品反馈闭环", "产品资料、评论摘要、竞品证据、开发记录"],
+              ["平面设计师", "视觉 Brief 助手 / A+ 内容助理", "卖点图脚本、竞品视觉拆解、图片 Brief、A+ 结构建议", "Listing、产品卖点、竞品图、品牌规范"],
+              ["供应链", "备货风险助手 / 异常跟进助手", "库存健康、质量反馈、采购异常、交付节点", "库存、采购节点、质量反馈摘要"],
+              ["物流", "库存健康助手 / FBA 风险助手", "FBA 库存、补货建议、物流异常、费用提醒", "库存、发货、仓储与物流节点"],
+              ["广告运营", "广告复盘助手", "广告日报、搜索词收割、否词建议、预算复盘", "Amazon Ads、关键词、广告组和对应 ASIN"]
+            ]
+          }
+        ],
+        sources: [
+          ["role-responsibilities.md", "岗位职责", "确认岗位、负责对象和关键关注点。"],
+          ["部门周报样例", "岗位资料", "识别日常任务、汇报格式和工作节奏。"],
+          ["月度复盘", "复盘资料", "识别跨部门协作和待办闭环。"]
+        ],
+        permissions: ["企业管理员", "Amazon 负责人", "产品负责人", "岗位员工"],
+        questions: ["广告运营是否作为独立岗位发布？", "设计岗位是否需要查看运营数据摘要？"]
+      },
+      products: {
+        path: "CLAWHUNT-company-memory/brain/products.md",
+        file: "products.md",
+        type: "产品渠道",
+        status: "已配置",
+        confidence: "83%",
+        title: "产品线与渠道知识",
+        summary: "户外智能观察设备、设备管理 App、家用看护设备和相关配件已经进入知识库，可被 Listing、设计、产品和运营类 Skills 调用。",
+        facts: [
+          ["产品线", "户外智能观察设备、设备管理 App、家用看护设备、太阳能板和配件。"],
+          ["渠道重点", "Amazon 为主，Walmart、TikTok Shop、独立站和社媒作为扩展渠道。"],
+          ["证据类型", "产品资料、Listing、评论摘要、竞品网页、图片 Brief、周报复盘。"],
+          ["调用方式", "Listing 优化和设计 Brief 会同时读取产品、渠道和来源证据。"]
+        ],
+        sections: [
+          {
+            title: "产品与渠道表",
+            kind: "table",
+            headers: ["对象", "当前关注点", "可服务的 AI 能力", "状态"],
+            rows: [
+              ["户外智能观察设备", "Amazon 主力产品，关注评分、退货标签、图片表达和评论反馈", "Listing 优化、VOC 归因、图片 Brief", "已接入"],
+              ["设备管理 App", "APP 产品、订阅、支付、测试和上线协作", "周报整理、需求摘要、测试风险提醒", "已接入"],
+              ["家用看护设备", "历史清库和渠道复盘较多，适合做运营复盘样例", "运营周报、库存健康、清库策略", "已接入"],
+              ["太阳能板 / 配件", "与主产品组合销售，常出现在库存和供应链协同中", "补货建议、关联销售分析", "待补资料"],
+              ["TikTok Shop 素材", "适合做内容素材与投流反馈闭环", "素材 Brief、社媒选题、投流复盘", "待发布"]
+            ]
+          }
+        ],
+        sources: [
+          ["products/outdoor-device.md", "产品资料", "户外智能观察设备相关产品、风险和渠道信息。"],
+          ["products/device-app.md", "APP 资料", "设备管理 App 产品、订阅、支付和测试协作信息。"],
+          ["channels/amazon.md", "渠道资料", "Amazon 运营指标、复盘场景和产品问题。"]
+        ],
+        permissions: ["产品 / 运营可见", "供应链看必要摘要", "合同与成本默认不可见"],
+        questions: ["太阳能板配件资料是否补齐？", "竞品网页证据是否每日自动更新？"]
+      },
+      workflows: {
+        path: "CLAWHUNT-company-memory/brain/workflows.md",
+        file: "workflows.md",
+        type: "运营流程",
+        status: "已配置",
+        confidence: "81%",
+        title: "运营打法与工作流程",
+        summary: "CLAWHUNT 的会议纪要、周报和月度复盘已经整理为可执行流程，数字员工会按这些流程输出周报、Listing 建议、图片 Brief 和库存风险提醒。",
+        facts: [
+          ["周报节奏", "按销售、广告、库存、动作、下周计划组织输出。"],
+          ["Listing 方法", "标题负责点击理由，五点负责成交解释，图片 Brief 落到场景和差异。"],
+          ["跨部门协作", "运营提出问题，产品和设计补证据，供应链处理库存与质量反馈。"],
+          ["新人上手", "先用岗位 Agent 完成标准任务，再逐步查看证据来源和单项 Skills。"]
+        ],
+        sections: [
+          {
+            title: "已发布的工作流程",
+            kind: "table",
+            headers: ["流程", "输入", "输出", "负责岗位"],
+            rows: [
+              ["Listing 优化", "产品资料、关键词、竞品页面、评论摘要", "标题 / 五点 / 图片 Brief / 修改理由", "Amazon 运营 / 设计"],
+              ["运营周报", "销售、广告、库存、动作记录、异常事项", "标准周报、风险项、下周行动", "Amazon 运营"],
+              ["VOC 归因", "评论、退货原因、客服反馈、竞品差评", "问题分类、产品改进建议、素材建议", "产品开发"],
+              ["库存健康", "FBA 库存、销量、补货节点、物流异常", "补货建议、风险预警、负责人待办", "物流 / 供应链"]
+            ]
+          }
+        ],
+        sources: [
+          ["amazon-operating-playbook.md", "运营打法", "Listing、广告和复盘经验。"],
+          ["meeting-patterns.md", "会议模式", "周会、复盘和行动项格式。"],
+          ["workbuddy-weekly-report.md", "周报规则", "员工可用的标准周报结构。"]
+        ],
+        permissions: ["岗位员工可读", "负责人可审核", "系统只读"],
+        questions: ["低分 Skill 反馈是否自动生成流程改进建议？", "哪些 SOP 需要负责人先审核再发布？"]
+      },
+      sources: {
+        path: "CLAWHUNT-company-memory/sources/source-index.md",
+        file: "source-index.md",
+        type: "资料来源",
+        status: "已整理",
+        confidence: "89%",
+        title: "资料来源与证据索引",
+        summary: "CLAWHUNT 工作台当前使用会议纪要、部门周报、月度复盘、产品资料、Listing 样例和岗位职责作为知识来源。负责人可以继续补充新的资料。",
+        facts: [
+          ["已解析资料", "会议纪要、周报、组织架构、岗位 SOP、Listing 样例、产品资料。"],
+          ["待接入资料", "客服工单、广告搜索词报告、供应链异常明细。"],
+          ["资料用途", "支撑公司画像、岗位职责、产品渠道、运营流程和权限规则。"],
+          ["证据引用", "数字员工调用知识时可以显示引用了哪些资料。"]
+        ],
+        sections: [
+          {
+            title: "Source Index",
+            kind: "table",
+            headers: ["source_id", "资料类型", "已整理到", "状态"],
+            rows: [
+              ["meeting-weekly-2026", "会议纪要", "company.md / workflows.md / open-questions.md", "已接入"],
+              ["weekly-report-amazon", "Amazon 周报", "workflows.md / channels.md", "已接入"],
+              ["org-role-sheet", "岗位职责", "org-roles.md / permissions.md", "已接入"],
+              ["listing-samples", "Listing 样例", "products.md / workflows.md", "已接入"],
+              ["product-docs-nafnti", "产品资料", "products.md / channels.md", "已接入"],
+              ["customer-service-ticket", "客服工单", "open-questions.md", "待授权"]
+            ]
+          }
+        ],
+        sources: [
+          ["sources/index.md", "来源总表", "记录资料类型、状态和整理位置。"],
+          ["会议纪要 / 周报", "业务资料", "提炼流程、风险、岗位经验和行动项。"],
+          ["Listing / 竞品网页", "运营证据", "支撑 Listing、图片和产品类 Skills。"]
+        ],
+        permissions: ["资料可追溯", "原文按角色控制", "员工默认查看摘要"],
+        questions: ["员工端是否展示资料引用？", "原始资料是否允许负责人下载？"]
+      },
+      permissions: {
+        path: "CLAWHUNT-company-memory/brain/permissions.md",
+        file: "permissions.md",
+        type: "权限与待确认",
+        status: "待确认 7 项",
+        confidence: "76%",
+        title: "权限边界与待确认事项",
+        summary: "CLAWHUNT 工作台按企业管理员、部门负责人和岗位员工分配可见范围。每个岗位只读取完成当前任务所需的知识和数据。",
+        facts: [
+          ["权限目标", "员工能用到岗位所需数据，但看不到与任务无关的敏感内容。"],
+          ["角色设计", "企业管理员、部门负责人、岗位员工、系统只读四类默认角色。"],
+          ["MCP 关系", "Amazon SP-API、Amazon Ads、领星 / ERP、飞书和竞品网页按角色读取。"],
+          ["确认机制", "低置信或缺少来源的内容先进入待确认，不直接进入员工工作台。"]
+        ],
+        sections: [
+          {
+            title: "权限建议",
+            kind: "table",
+            headers: ["角色", "可见内容", "默认不可见", "可用场景"],
+            rows: [
+              ["企业管理员", "全局知识、岗位配置、调用数据、低分反馈", "密钥、原始 token", "查看 AI 落地进度、发布工作台、调整权限"],
+              ["部门负责人", "本部门岗位、员工反馈、相关产品和流程", "跨部门敏感内容、合同原文", "审核部门 Agent 和 Skills 输出"],
+              ["岗位员工", "岗位 SOP、负责产品 / 链接、可用 Skills", "利润、采购成本、供应商合同", "完成日常任务并提交评分"],
+              ["系统只读", "当前任务所需上下文", "超出授权范围的数据", "运行 Skills 和生成建议"]
+            ]
+          },
+          {
+            title: "待确认事项",
+            kind: "bullets",
+            items: [
+              "客服工单和退货原因是否进入第一阶段？这会提升 VOC 类 Skills。",
+              "广告搜索词报告由 Amazon Ads MCP 读取，还是先由运营上传 CSV？",
+              "设计岗位能否查看竞品网页截图，还是只看 AI 摘要？",
+              "供应链异常是否单独设置负责人可见范围？",
+              "员工端是否允许查看资料来源摘要，还是只展示 AI 结论？"
+            ]
+          }
+        ],
+        sources: [
+          ["permissions.md", "权限配置", "为岗位工作台和 Skills 控制可见范围。"],
+          ["open-questions.md", "待确认清单", "记录负责人需要确认或补充的内容。"],
+          ["MCP 连接设置", "数据连接", "按角色控制数据读取。"]
+        ],
+        permissions: ["企业管理员确认后发布", "部门负责人审核", "岗位员工默认只读"],
+        questions: ["是否为每个部门单独配置负责人视图？", "低分反馈是否自动进入知识库待确认列表？"]
+      }
+    };
+
+    const dashboardTabs = [
+      { id: "overview", label: "总览" },
+      { id: "usage", label: "使用情况" },
+      { id: "assets", label: "AI 资产" },
+      { id: "connectors", label: "MCP 状态" },
+      { id: "feedback", label: "反馈与待办" }
+    ];
+
+    const analysisSteps = [
+      ["资料读取", "读取会议纪要、周报、组织架构、岗位 SOP、Listing 样例和评论片段。"],
+      ["企业画像", "识别经营平台、业务模式、重点市场、产品线和默认敏感边界。"],
+      ["岗位任务", "抽取 Amazon 运营、产品、设计、供应链和物流的真实任务入口。"],
+      ["知识库草稿", "生成公司画像、岗位职责、产品渠道、运营流程、来源证据和待确认项。"],
+      ["能力匹配", "匹配首批 Skills、Connector、权限规则和岗位工作台配置。"],
+      ["开荒包生成", "生成企业 AI 落地开荒包，等待负责人展开、编辑和确认。"]
+    ];
+
+    const understandingCards = [
+      {
+        id: "company",
+        label: "公司类型",
+        summary: "跨境电商公司，Amazon 品牌精品模式",
+        details: ["Amazon 为第一阶段主战场，TikTok Shop / Walmart 作为后续扩展渠道。", "经营模式偏品牌精品，强调产品体验、Listing 表达和评论反馈闭环。", "当前优先选择北美市场的户外智能观察设备作为开荒样本。"]
+      },
+      {
+        id: "team",
+        label: "主要团队",
+        summary: "运营、产品、设计、供应链、物流",
+        details: ["Amazon 运营负责 ASIN、Listing、评论和竞品任务。", "产品开发需要读取 VOC 归因、产品资料和竞品差异。", "设计、供应链、物流需要看到与岗位相关的摘要，不读取利润和合同细节。"]
+      },
+      {
+        id: "pain",
+        label: "核心痛点",
+        summary: "经验分散、Listing 优化依赖老员工、跨部门协作断层",
+        details: ["Listing 优化经验散在周报、会议纪要和老员工判断里。", "评论、退货原因、客服反馈没有稳定沉淀为产品和运营动作。", "运营提出问题后，产品、设计、供应链之间缺少统一证据链。"]
+      },
+      {
+        id: "coverage",
+        label: "资料覆盖",
+        summary: "会议纪要、周报、组织架构、SOP、Listing 已覆盖",
+        details: ["会议纪要用于识别经营判断和跨部门协作方式。", "周报和 SOP 用于抽取岗位任务、汇报格式和固定流程。", "Listing 样例和产品资料用于生成 Skill 输入模板和报告结构。"]
+      },
+      {
+        id: "boundary",
+        label: "默认敏感边界",
+        summary: "利润、采购成本、供应商合同不进入员工工作台",
+        details: ["岗位员工只读取自己负责 ASIN、岗位 SOP 和任务所需资料。", "部门负责人可查看本部门反馈和相关产品流程。", "密钥、原始 token、财务、合同和供应商谈判内容不进入普通工作台。"]
+      },
+      {
+        id: "missing",
+        label: "待补资料",
+        summary: "客服工单、广告搜索词报告、供应链异常记录",
+        details: ["客服工单会提升 VOC 评论洞察和产品反馈闭环的准确度。", "广告搜索词报告会提升 Listing 优化和关键词机会类 Skills。", "供应链异常记录可补充质量归因、库存健康和产品改进建议。"]
+      }
+    ];
+
+    const state = {
+      workspace: "setup",
+      route: "home",
+      mode: "init",
+      step: 0,
+      maxStep: 0,
+      selectedIndustry: "cross",
+      answers: {
+        mode: "品牌精品",
+        platform: "Amazon 为主",
+        team: "运营、产品、设计、供应链、物流",
+        goal: "沉淀岗位经验",
+        permission: "岗位分级"
+      },
+      customAnswers: {
+        mode: "",
+        platform: "",
+        team: "",
+        goal: "",
+        permission: ""
+      },
+      sources: new Set(["meeting", "weekly", "org", "sop", "listing"]),
+      selectedRoles: new Set(["amazon", "product", "design", "supply", "logistics"]),
+      uploadedFiles: [],
+      selectedPackage: "roles",
+      focusRole: "amazon",
+      trialRun: false,
+      analysisStarted: false,
+      analysisProgress: 0,
+      analysisStep: 0,
+      expandedUnderstanding: null,
+      editingUnderstanding: null,
+      understandingEdits: {},
+      selectedSkill: "voc",
+      skillInput: "请基于 2024 年 5 月评论，分析户外智能观察设备的高频差评原因、可转化卖点和 Listing 优化方向。",
+      skillRunning: false,
+      skillRun: false,
+      feedbackSubmitted: false,
+      feedbackAccepted: false,
+      chatOpen: false,
+      chatMessages: [
+        { role: "ai", text: "我已经读取 CLAWHUNT 的企业画像、知识库和已发布 Skills。你可以直接问我，也可以让我调用 VOC 评论洞察 Skill。" }
+      ],
+      knowledgeTab: "structure",
+      workbenchTab: "roles",
+      dashboardTab: "overview",
+      theme: "dark",
+      model: "balanced",
+      published: false
+    };
+
+    let analysisTimer = null;
+    let skillTimer = null;
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function setWorkspace(workspace) {
+      state.workspace = workspace;
+      if (workspace === "setup") {
+        state.route = "home";
+      } else {
+        state.mode = "init";
+        state.route = "ai-overview";
+      }
+      render();
+    }
+
+    function setRoute(route) {
+      if (["ai-overview", "knowledge", "digital-employees", "mcp", "evolution", "settings"].includes(route)) {
+        state.workspace = "workbench";
+        state.mode = "init";
+      }
+      if (route === "home") state.workspace = "setup";
+      state.route = route;
+      render();
+    }
+
+    function setStep(step) {
+      state.workspace = "setup";
+      state.mode = "wizard";
+      state.step = Math.max(0, Math.min(step, steps.length - 1));
+      state.maxStep = Math.max(state.maxStep, state.step);
+      state.route = "home";
+      render();
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function tags(items, tone = "") {
+      return items.map((item) => `<span class="tag ${tone}">${item}</span>`).join("");
+    }
+
+    function list(items) {
+      return `<ul style="margin:0; padding:0; list-style:none;">${items.map((item) => `<li style="margin-top:8px; color:var(--muted); line-height:1.55;">${item}</li>`).join("")}</ul>`;
+    }
+
+    function renderWorkspaceSwitch() {
+      $("#workspaceSwitch").innerHTML = workspaces.map((workspace) => `
+        <button class="workspace-tab ${state.workspace === workspace.id ? "active" : ""}" data-workspace="${workspace.id}" title="${workspace.desc}">
+          ${workspace.label}
+        </button>
+      `).join("");
+    }
+
+    function isNavActive(item) {
+      if (item.step !== undefined) return state.workspace === "setup" && state.mode === "wizard" && state.step === item.step;
+      return state.route === item.id;
+    }
+
+    function renderNav() {
+      const sections = navByWorkspace[state.workspace] || navByWorkspace.setup;
+      $("#sideNav").innerHTML = sections.map((section) => `
+        <div>
+          <div class="nav-section">${section.label}</div>
+          <div class="nav-list">
+            ${section.items.map((item) => `
+              <button class="nav-item ${isNavActive(item) ? "active" : ""}" ${item.step !== undefined ? `data-step-nav="${item.step}"` : `data-route="${item.id}"`}>
+                <span class="nav-ico">${item.icon}</span>
+                <span>${item.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTop(meta) {
+      $("#topKicker").textContent = meta.kicker;
+      $("#topTitle").textContent = meta.title;
+      $("#topActions").innerHTML = meta.actions || "";
+    }
+
+    function renderHome() {
+      if (state.mode === "wizard") return renderWizard();
+      return `
+        <div class="hero">
+          <div class="hero-main">
+            <div class="kicker">START HERE</div>
+            <h2>先让 AI 理解你的公司，再生成一套员工能用的 AI 工作台</h2>
+              <p>FDE Agent 会引导你选择行业、填写基础信息、上传公司资料，然后生成企业知识库、数字员工、MCP 连接和 AI 落地总览。</p>
+            <div class="hero-actions">
+              <button class="btn primary" data-action="start-wizard">开始配置我的企业 AI</button>
+              <button class="btn ghost" data-action="sample-package">先看示例方案</button>
+            </div>
+          </div>
+          <div class="status-stack">
+            <div class="status-card">
+              <small>当前状态</small>
+              <strong>尚未发布</strong>
+              <p>建议先完成基础信息和资料上传。</p>
+            </div>
+            <div class="status-card">
+              <small>预计产物</small>
+              <strong>企业 AI 落地开荒包</strong>
+              <p>包含企业知识库、数字员工、MCP 连接和 AI 落地总览。</p>
+            </div>
+            <div class="status-card">
+              <small>资料门槛</small>
+              <strong>可跳过，可后补</strong>
+              <p>资料越完整，推荐越贴近真实业务。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card"><small>流程步骤</small><h3>7</h3><p>从选择行业到员工试用。</p></div>
+          <div class="metric-card"><small>推荐岗位</small><h3>7</h3><p>运营、产品、设计、供应链、物流等。</p></div>
+          <div class="metric-card"><small>能力配置</small><h3>28</h3><p>AI 能力（Skills）可单独调用，也可组合成 Agent。</p></div>
+          <div class="metric-card"><small>数据连接</small><h3>6</h3><p>Amazon、ERP、文档和网页证据。</p></div>
+        </div>
+
+        <div class="panel" style="margin-top:18px;">
+          <h3>配置完成后</h3>
+          <div class="data-grid" style="margin-top:12px;">
+            <div class="data-tile"><small>企业知识库</small><strong>AI 对公司业务、资料和岗位的理解依据。</strong></div>
+            <div class="data-tile"><small>数字员工</small><strong>员工实际可用的岗位助手、AI 能力和权限。</strong></div>
+            <div class="data-tile"><small>AI 落地总览</small><strong>落地阶段、使用情况、AI 资产、MCP 和待办事项。</strong></div>
+            <div class="data-tile"><small>设置</small><strong>模型策略、接口状态和管理员配置。</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWizard() {
+      return `
+        ${renderStepper()}
+        ${renderWizardStep()}
+      `;
+    }
+
+    function renderStepper() {
+      return `
+        <div class="stepper" aria-label="配置流程">
+          ${steps.map((step, index) => {
+            const cls = index < state.step ? "done" : index === state.step ? "active" : "";
+            return `<button class="step-chip ${cls}" data-step="${index}" ${index > state.maxStep ? "disabled" : ""}>
+              <span class="num">${String(index + 1).padStart(2, "0")}</span>${step.label}
+            </button>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderWizardStep() {
+      const step = steps[state.step].id;
+      if (step === "industry") return renderIndustryStep();
+      if (step === "basics") return renderBasicsStep();
+      if (step === "sources") return renderSourcesStep();
+      if (step === "analysis") return renderAnalysisStep();
+      if (step === "confirm") return renderConfirmStep();
+      if (step === "package") return renderPackageStep();
+      return renderPublishStep();
+    }
+
+    function stepActions(nextLabel = "下一步") {
+      return `
+        <div class="top-actions" style="justify-content:space-between; margin-top:24px;">
+          <button class="btn ghost" data-action="prev-step" ${state.step === 0 ? "disabled" : ""}>上一步</button>
+          <div class="top-actions">
+            ${state.step === 2 ? `<button class="btn ghost" data-action="skip-sources">先跳过，后面再补</button>` : ""}
+            <button class="btn primary" data-action="next-step">${nextLabel}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIndustryStep() {
+      return `
+        <div class="step-page wide">
+          <div class="step-title">
+            <div class="kicker">SELECT INDUSTRY</div>
+            <h2>先选择你的企业类型</h2>
+            <p>系统会按行业模板准备问题和推荐方案。当前工作台已启用跨境电商方案，其他行业模板可继续配置。</p>
+          </div>
+          <div class="choice-grid">
+            ${industries.map((item) => `
+              <button class="choice-card ${state.selectedIndustry === item.id ? "active" : ""}" data-industry="${item.id}">
+                <span class="icon-box">${item.code}</span>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+                <div class="tag-row">
+                  <span class="tag ${item.available ? "accent" : "warn"}">${item.available ? "已启用" : "待配置"}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+          ${stepActions("继续填写信息")}
+        </div>
+      `;
+    }
+
+    function renderBasicsStep() {
+      return `
+        <div class="step-page">
+          <div class="step-title">
+            <div class="kicker">BASIC INFO</div>
+            <h2>回答几个基础问题</h2>
+            <p>先选择关键背景，也可以用“其他”补充自己的说法。AI 会把问卷和文件一起解析，而不是只按固定选项理解公司。</p>
+          </div>
+          <div class="form-stack">
+            ${questions.map((question) => `
+              <div class="question-block">
+                <h3>${question.title}</h3>
+                <div class="option-row">
+                  ${question.options.map((option) => `<button class="option ${state.answers[question.id] === option ? "active" : ""}" data-answer="${question.id}" data-value="${option}">${option}</button>`).join("")}
+                </div>
+                ${state.answers[question.id] === "其他" ? `<textarea class="custom-answer" data-custom-answer="${question.id}" rows="2" placeholder="补充你的实际情况，AI 会优先读取这里的描述。">${state.customAnswers[question.id] || ""}</textarea>` : ""}
+              </div>
+            `).join("")}
+          </div>
+          ${stepActions("继续上传资料")}
+        </div>
+      `;
+    }
+
+    function renderSourcesStep() {
+      return `
+        <div class="step-page wide">
+          <div class="step-title">
+            <div class="kicker">SOURCE INTAKE</div>
+            <h2>上传公司资料</h2>
+            <p>上传会议纪要、周报、组织架构、SOP 或 Listing 后，AI 生成的企业知识库会更贴近真实业务。</p>
+          </div>
+          <input id="fileInput" class="visually-hidden" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg" />
+          <button class="dropzone" data-action="choose-files">
+            <div>
+              <strong>拖拽资料到这里，或点击选择文件</strong>
+              <p>支持会议纪要、表格、文档、Listing 样例和复盘资料。上传后会进入企业知识库等待解析。</p>
+              ${state.uploadedFiles.length ? `<div class="tag-row" style="justify-content:center;">${state.uploadedFiles.map((file) => `<span class="tag accent">${file}</span>`).join("")}</div>` : ""}
+            </div>
+          </button>
+          <div class="upload-grid">
+            ${sourceTypes.map((item) => {
+              const active = state.sources.has(item.id);
+              return `<button class="upload-card ${active ? "active" : ""}" data-source="${item.id}">
+                <span class="tag ${active ? "accent" : "warn"}">${active ? item.count : "未选择"}</span>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+              </button>`;
+            }).join("")}
+          </div>
+          ${stepActions("开始 AI 解析")}
+        </div>
+      `;
+    }
+
+    function renderAnalysisStep() {
+      const progress = state.analysisStarted ? state.analysisProgress : 0;
+      return `
+        <div class="step-page">
+          <div class="step-title">
+            <div class="kicker">AI ANALYSIS</div>
+            <h2>AI 正在理解你的公司</h2>
+            <p>这里展示 AI 分析运行到哪一步。后端接入后会由真实任务状态驱动，当前先用前端状态模拟动态运行。</p>
+          </div>
+          <div class="run-card" style="margin-bottom:16px;">
+            <span class="tag ${state.analysisStarted ? "accent" : "warn"}">${state.analysisStarted ? "运行中" : "等待启动"}</span>
+            <h3>${progress >= 100 ? "企业 AI 落地开荒包已准备好" : "解析企业资料与业务语境"}</h3>
+            <p>${progress >= 100 ? "已完成公司画像、知识库、岗位、Skill、Connector 和权限建议的初步生成。" : "点击开始后，系统会逐步读取问卷、文件和资料类型，生成可确认的企业理解。"}</p>
+            <div class="bar" style="--w:${progress}%;"><span></span></div>
+            <div class="tag-row"><span class="pill">总体进度 ${progress}%</span><span class="pill">资料 ${state.sources.size} 类</span><span class="pill">${state.uploadedFiles.length || 5} 份文件样本</span></div>
+          </div>
+          <div class="progress-list">
+            ${analysisSteps.map(([title, desc], index) => {
+              const done = progress >= Math.round(((index + 1) / analysisSteps.length) * 100);
+              const active = state.analysisStarted && index === state.analysisStep && progress < 100;
+              return `
+              <div class="progress-row ${active ? "active" : done ? "" : "pending"}">
+                <span class="badge">${String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <strong>${title}</strong>
+                  <p>${desc}</p>
+                  <div class="bar" style="--w:${done ? "100%" : active ? "64%" : "0%"};"><span></span></div>
+                </div>
+                <span class="tag ${done ? "good" : active ? "accent" : "warn"}">${done ? "完成" : active ? "运行中" : "等待"}</span>
+              </div>
+            `;}).join("")}
+          </div>
+          <div class="activity-log">
+            <div class="log-line">${state.analysisStarted && progress < 100 ? `<span class="pulse-dot"></span>` : ""}${progress >= 100 ? "分析完成：已生成企业理解草稿，可进入确认和编辑。" : state.analysisStarted ? `正在执行：${analysisSteps[state.analysisStep][0]}。` : "等待点击“开始动态解析”。"}</div>
+            <div class="log-line">已纳入：${Object.entries(state.answers).map(([key, value]) => `${value}${value === "其他" && state.customAnswers[key] ? `(${state.customAnswers[key]})` : ""}`).join(" / ")}</div>
+          </div>
+          <div class="step-actions">
+            <button class="btn ghost" data-action="prev-step">上一步</button>
+            <button class="btn ${progress >= 100 ? "ghost" : "primary"}" data-action="start-analysis">${progress >= 100 ? "重新解析" : "开始动态解析"}</button>
+            <button class="btn primary" data-action="next-step" ${progress < 100 ? "disabled" : ""}>查看企业理解</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConfirmStep() {
+      return `
+        <div class="step-page wide">
+          <div class="step-title">
+            <div class="kicker">COMPANY UNDERSTANDING</div>
+            <h2>确认 AI 对公司的理解</h2>
+            <p>每个理解都可以展开查看证据颗粒度，也可以直接编辑。确认后，系统会生成企业 AI 落地开荒包。</p>
+          </div>
+          <div class="summary-grid">
+            ${understandingCards.map((card) => renderUnderstandingCard(card)).join("")}
+          </div>
+          ${stepActions("生成 AI 方案")}
+        </div>
+      `;
+    }
+
+    function renderUnderstandingCard(card) {
+      const expanded = state.expandedUnderstanding === card.id;
+      const editing = state.editingUnderstanding === card.id;
+      const summary = state.understandingEdits[card.id] || card.summary;
+      return `
+        <div class="understanding-card">
+          <header>
+            <div>
+              <small>${card.label}</small>
+              <h3>${summary}</h3>
+            </div>
+            <span class="tag good">已确认</span>
+          </header>
+          ${editing ? `
+            <textarea class="edit-area" data-understanding-edit="${card.id}" rows="4">${summary}</textarea>
+            <div class="tag-row"><button class="btn small primary" data-action="save-understanding" data-card="${card.id}">保存</button><button class="btn small ghost" data-action="cancel-understanding" data-card="${card.id}">取消</button></div>
+          ` : ""}
+          ${expanded ? `
+            <ul class="detail-list">${card.details.map((item) => `<li>${item}</li>`).join("")}</ul>
+          ` : ""}
+          <div class="tag-row">
+            <button class="btn small ghost" data-action="toggle-understanding" data-card="${card.id}">${expanded ? "收起详情" : "展开详情"}</button>
+            <button class="btn small ghost" data-action="edit-understanding" data-card="${card.id}">编辑</button>
+            <span class="pill">来源：问卷 + 企业资料</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPackageStep() {
+      return `
+        <div class="step-page wide">
+          <div class="step-title">
+            <div class="kicker">AI STARTER PACKAGE</div>
+            <h2>企业 AI 落地开荒包已生成</h2>
+            <p>企业 AI 落地开荒包已生成。确认岗位、数字员工、Skills、MCP 和权限后，即可发布员工工作台。</p>
+          </div>
+          <div class="module-grid">
+            ${packageModules.map((item) => `
+              <button class="module-card ${state.selectedPackage === item.id ? "active" : ""}" data-package="${item.id}" style="--module-color:${item.color};">
+                <span class="tag">${item.label}</span>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+                <div class="count">${item.count}</div>
+              </button>
+            `).join("")}
+          </div>
+          ${renderPackageDetail()}
+          ${stepActions("进入发布确认")}
+        </div>
+      `;
+    }
+
+    function renderPackageDetail() {
+      const detail = packageDetails[state.selectedPackage] || packageDetails.roles;
+      return `
+        <div class="detail-panel">
+          <div class="detail-head">
+            <div>
+              <span class="tag accent">已生成</span>
+              <h3>${detail.title}</h3>
+              <p>${detail.summary}</p>
+            </div>
+            <span class="tag good">可发布</span>
+          </div>
+          <div class="detail-grid">
+            <div class="mini-list">
+              ${detail.items.map(([title, desc], index) => `
+                <div class="mini-row">
+                  <span class="badge">${String(index + 1).padStart(2, "0")}</span>
+                  <div><strong>${title}</strong><p>${desc}</p></div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="run-card">
+              <span class="tag blue">闭环关系</span>
+              <h3>会进入后续工作台</h3>
+              <p>${detail.outcome}</p>
+              <div class="tag-row">
+                <span class="pill">企业知识库</span>
+                <span class="pill">数字员工</span>
+                <span class="pill">AI 落地总览</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublishStep() {
+      return `
+        <div class="step-page wide">
+          <div class="step-title">
+            <div class="kicker">PUBLISH WORKBENCH</div>
+            <h2>确认并发布企业 AI 工作台</h2>
+            <p>发布后，员工进入自己的岗位工作台直接使用数字员工和 Skills；管理端同步更新 AI 落地状态、使用情况和反馈。</p>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-card"><small>岗位</small><h3>${state.selectedRoles.size}</h3><p>已勾选进入员工工作台。</p></div>
+            <div class="metric-card"><small>数字员工</small><h3>12</h3><p>按岗位组合多个 Agent。</p></div>
+            <div class="metric-card"><small>Skills</small><h3>28</h3><p>可单独调用，也可被 Agent 编排。</p></div>
+            <div class="metric-card"><small>MCP</small><h3>5/6</h3><p>客服工单待授权，其余已接通。</p></div>
+          </div>
+          <div class="detail-panel">
+            <div class="detail-head">
+              <div>
+                <span class="tag accent">发布前检查</span>
+                <h3>企业 AI 落地开荒包准备就绪</h3>
+                <p>企业知识库、数字员工、Skills、MCP 和权限角色已形成可发布配置。</p>
+              </div>
+              <span class="tag good">可发布</span>
+            </div>
+            <div class="summary-grid">
+              <div class="data-tile"><small>知识库</small><strong>126 条知识资产，18 条待确认，覆盖组织、岗位、产品和运营打法。</strong></div>
+              <div class="data-tile"><small>员工使用入口</small><strong>发布后默认进入 Amazon 运营工作台，优先启用 VOC 评论洞察 Skill。</strong></div>
+              <div class="data-tile"><small>权限</small><strong>CEO / 部门负责人 / 岗位员工三层角色，员工只看岗位所需数据。</strong></div>
+              <div class="data-tile"><small>AI 落地总览</small><strong>展示 AI 落地进度、使用情况、AI 资产和连接状态。</strong></div>
+            </div>
+          </div>
+          <div class="top-actions" style="justify-content:space-between; margin-top:24px;">
+            <button class="btn ghost" data-action="prev-step">上一步</button>
+            <div class="top-actions">
+              <button class="btn ghost" data-route="digital-employees">预览数字员工</button>
+              <button class="btn primary" data-action="publish">发布员工工作台</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKnowledge() {
+      return `
+        <div class="page-head">
+          <div>
+            <div class="kicker">COMPANY KNOWLEDGE BASE</div>
+            <h2>企业知识库</h2>
+            <p>CLAWHUNT 的公司画像、岗位职责、产品渠道、运营流程、资料来源和权限边界已经整理完成，员工工作台会按岗位自动读取相关知识。</p>
+          </div>
+          <button class="btn ghost" data-action="continue-wizard">回到配置流程</button>
+        </div>
+        ${renderTabs("knowledge", knowledgeTabs, state.knowledgeTab)}
+        <div class="tab-panel">${renderKnowledgeTab()}</div>
+      `;
+    }
+
+    function renderContextPackTree(active, currentFile) {
+      const topFiles = [
+        ["structure", "RESOLVER.md", "目录"],
+        ["structure", "AGENTS.md", "规则"],
+        ["company", "company_profile.json", "档案"]
+      ];
+      const brainFiles = [
+        ["company", "company.md", "公司"],
+        ["roles", "org-roles.md", "岗位"],
+        ["products", "products.md", "产品"],
+        ["products", "channels.md", "渠道"],
+        ["workflows", "workflows.md", "流程"],
+        ["sources", "data-sources.md", "数据"],
+        ["permissions", "permissions.md", "权限"],
+        ["workflows", "ai-opportunities.md", "机会"],
+        ["permissions", "open-questions.md", "待确认"]
+      ];
+      return `
+        <aside class="pack-tree">
+          <div class="tree-title">知识目录</div>
+          <div class="tree-root">CLAWHUNT-company-memory/</div>
+          <div class="tree-group">
+            ${topFiles.map(([tab, file, meta]) => `<button class="tree-item ${currentFile === file ? "active" : ""}" data-tab-scope="knowledge" data-tab="${tab}"><span>${file}</span><small>${meta}</small></button>`).join("")}
+          </div>
+          <div class="tree-group">
+            <div class="tree-folder">brain/</div>
+            ${brainFiles.map(([tab, file, meta]) => `<button class="tree-item ${currentFile === file ? "active" : ""}" data-tab-scope="knowledge" data-tab="${tab}"><span>${file}</span><small>${meta}</small></button>`).join("")}
+          </div>
+          <div class="tree-group">
+            <div class="tree-folder">sources/</div>
+            <button class="tree-item ${currentFile === "source-index.md" ? "active" : ""}" data-tab-scope="knowledge" data-tab="sources"><span>source-index.md</span><small>来源</small></button>
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderDocSection(section) {
+      if (section.kind === "tree") {
+        return `<div class="doc-section"><h4>${section.title}</h4><pre class="file-tree-code">${section.code}</pre></div>`;
+      }
+      if (section.kind === "facts") {
+        return `<div class="doc-section"><h4>${section.title}</h4><div class="fact-grid">${section.rows.map(([key, value]) => `<div class="fact-row"><small>${key}</small><strong>${value}</strong></div>`).join("")}</div></div>`;
+      }
+      if (section.kind === "table") {
+        return `<div class="doc-section"><h4>${section.title}</h4>${table(section.headers, section.rows)}</div>`;
+      }
+      return `<div class="doc-section"><h4>${section.title}</h4><ul>${section.items.map((item) => `<li>${item}</li>`).join("")}</ul></div>`;
+    }
+
+    function renderMemorySide(doc) {
+      return `
+        <aside class="memory-side">
+          <div class="side-block">
+            <h4>生成状态</h4>
+            <div class="chip-list">
+              <span class="chip accent">${doc.status}</span>
+              <span class="chip">置信度 ${doc.confidence}</span>
+              <span class="chip">${doc.type}</span>
+            </div>
+          </div>
+          <div class="side-block">
+            <h4>来源证据</h4>
+            ${doc.sources.map(([name, type, desc]) => `<div class="source-card"><strong>${name}</strong><p>${type} · ${desc}</p></div>`).join("")}
+          </div>
+          <div class="side-block">
+            <h4>可见范围</h4>
+            <div class="chip-list">${doc.permissions.map((item) => `<span class="chip">${item}</span>`).join("")}</div>
+          </div>
+          <div class="side-block">
+            <h4>待确认</h4>
+            ${doc.questions.map((item) => `<div class="memory-note">${item}</div>`).join("")}
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderKnowledgeTab() {
+      const doc = knowledgeDocs[state.knowledgeTab] || knowledgeDocs.structure;
+      return `
+        <div class="context-pack-shell">
+          ${renderContextPackTree(state.knowledgeTab, doc.file)}
+          <article class="memory-doc">
+            <div class="doc-toolbar">
+              <span class="doc-path">${doc.path}</span>
+              <div class="chip-list">
+                <span class="chip accent">${doc.file}</span>
+                <span class="chip">${doc.type}</span>
+              </div>
+            </div>
+            <div class="doc-title">
+              <div class="doc-kicker">企业知识库</div>
+              <h3>${doc.title}</h3>
+              <p>${doc.summary}</p>
+            </div>
+            <div class="doc-section">
+              <h4>关键事实</h4>
+              <div class="fact-grid">
+                ${doc.facts.map(([key, value]) => `<div class="fact-row"><small>${key}</small><strong>${value}</strong></div>`).join("")}
+              </div>
+            </div>
+            ${doc.sections.map(renderDocSection).join("")}
+          </article>
+          ${renderMemorySide(doc)}
+        </div>
+      `;
+    }
+
+    function renderWorkbench() {
+      const canPublish = state.step >= 5 || state.published;
+      const actionButton = state.published
+        ? `<button class="btn primary" data-action="open-skill" data-skill="voc">使用 VOC Skill</button>`
+        : `<button class="btn primary" data-action="${canPublish ? "publish" : "need-package"}">${canPublish ? "发布员工工作台" : "先生成方案"}</button>`;
+      return `
+        <div class="page-head">
+          <div>
+            <div class="kicker">DIGITAL EMPLOYEES</div>
+            <h2>数字员工</h2>
+            <p>员工在这里选择岗位数字员工和具体 Skill，查看详情后直接输入需求、调用能力并生成结果。</p>
+          </div>
+          ${actionButton}
+        </div>
+        ${renderTabs("workbench", workbenchTabs, state.workbenchTab)}
+        <div class="tab-panel">${renderWorkbenchTab()}</div>
+      `;
+    }
+
+    function renderWorkbenchTab() {
+      if (state.workbenchTab === "roles") {
+        return `
+          <div class="role-grid">
+            ${roles.map((role) => `<button class="role-card ${state.selectedRoles.has(role.id) ? "active" : ""}" data-role="${role.id}">
+              <span class="tag ${state.selectedRoles.has(role.id) ? "accent" : ""}">${state.selectedRoles.has(role.id) ? "发布" : "可选"}</span>
+              <h3>${role.name}</h3>
+              <p>${role.desc}</p>
+              <div class="tag-row"><span class="pill">${role.agents} Agent</span><span class="pill">${role.skills} Skills</span><span class="pill">${role.mcp} MCP</span></div>
+            </button>`).join("")}
+          </div>
+          ${renderRoleDetail()}
+        `;
+      }
+      if (state.workbenchTab === "agents") {
+        return `
+          <div class="role-grid">
+            ${[
+              ["amazon", "Amazon 运营工作台", "VOC 评论洞察、Listing 优化、关键词机会、运营周报。", "VOC 评论洞察"],
+              ["product", "产品开发工作台", "新品机会、用户需求提炼、卖点定义和产品反馈闭环。", "VOC 归因助手"],
+              ["design", "视觉 Brief 工作台", "图片 Brief、竞品视觉拆解、A+ 内容建议。", "图片 Brief 生成"],
+              ["supply", "供应链工作台", "质量反馈、采购异常、库存健康和交付节点。", "质量反馈归因"],
+              ["ads", "广告运营工作台", "广告日报、搜索词收割、否词建议和预算复盘。", "广告搜索词复盘"]
+            ].map(([id, title, desc, skill]) => `
+              <button class="role-card ${id === "amazon" ? "active" : ""}" data-action="${id === "amazon" ? "open-skill" : "show-toast"}" data-skill="voc">
+                <span class="tag ${id === "amazon" ? "accent" : ""}">${id === "amazon" ? "可直接使用" : "已配置"}</span>
+                <h3>${title}</h3>
+                <p>${desc}</p>
+                <div class="tag-row"><span class="pill">主 Skill：${skill}</span><span class="pill">读取企业知识库</span></div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+      if (state.workbenchTab === "skills") {
+        return `
+          <div class="progress-list">
+            ${[
+              ["voc", "VOC 评论洞察", "分析评论、差评、退货原因和客服反馈，输出痛点归因与产品 / Listing 建议。", "立即使用"],
+              ["listing", "Listing 优化", "基于产品资料、关键词、竞品和知识库生成优化建议。", "已发布"],
+              ["weekly", "运营周报生成", "把销售、广告、库存和动作记录整理成周报。", "已发布"],
+              ["keyword", "关键词机会分析", "识别高潜关键词、流量变化和可优化方向。", "已发布"],
+              ["brief", "图片 Brief 生成", "根据卖点、评论和竞品生成设计 Brief。", "已发布"]
+            ].map(([id, name, desc, status]) => `
+              <div class="item-row">
+                <span class="tag accent">Skill</span>
+                <div><strong>${name}</strong><p>${desc}</p></div>
+                <button class="btn small ${id === "voc" ? "primary" : "ghost"}" data-action="${id === "voc" ? "open-skill" : "show-toast"}" data-skill="${id}">${status}</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      if (state.workbenchTab === "runtime") {
+        return renderSkillRuntime();
+      }
+      if (state.workbenchTab === "mcp") {
+        return renderRows([
+          ["Amazon SP-API", "读取 Listing、库存、订单摘要和运营指标。", "已连接"],
+          ["Amazon Ads", "读取广告摘要、搜索词报告和投放表现。", "已连接"],
+          ["领星 / ERP", "读取销售、库存、商品和运营摘要。", "已连接"],
+          ["Sorftime", "读取关键词、类目趋势和竞品参考。", "已连接"],
+          ["飞书 / Excel", "读取会议纪要、周报、SOP 和表格资料。", "已连接"],
+          ["客服工单", "读取客服记录摘要、退货原因和问题标签。", "待授权"]
+        ]);
+      }
+      if (state.workbenchTab === "permissions") {
+        return `
+          <table class="table">
+            <thead><tr><th>角色</th><th>可见</th><th>不可见</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>CEO</td><td>全局看板、汇总数据</td><td>密钥、原始 token</td><td>查看运行状态和效果。</td></tr>
+              <tr><td>部门负责人</td><td>部门岗位、链接、反馈</td><td>跨部门敏感成本</td><td>管理本部门使用。</td></tr>
+              <tr><td>岗位员工</td><td>自己负责 ASIN 和岗位资料</td><td>利润、采购成本、供应商合同</td><td>最小可用权限。</td></tr>
+            </tbody>
+          </table>
+        `;
+      }
+      return renderRows([
+        ["Amazon 运营", state.feedbackSubmitted ? "VOC 报告指出包装和夜视体验问题，希望把结论沉淀进下一版 Skill。" : "尚未提交 VOC 反馈。", state.feedbackSubmitted ? "待审核" : "等待使用"],
+        ["产品开发", "等待产品反馈闭环任务使用。", "待使用"],
+        ["设计", "等待图片 Brief 类任务使用。", "待使用"]
+      ]);
+    }
+
+    function renderSkillRuntime() {
+      return `
+        <div class="skill-console">
+          <div class="skill-card">
+            <span class="tag accent">Amazon 运营 · 已发布 Skill</span>
+            <h3>VOC 评论洞察</h3>
+            <p>用于分析 Review、Q&A、退货原因和客服反馈，输出用户痛点、差评归因、卖点机会、Listing 优化建议和下一步动作。</p>
+            <div class="summary-grid">
+              <div class="data-tile"><small>读取上下文</small><strong>企业知识库、产品资料、评论数据、权限规则</strong></div>
+              <div class="data-tile"><small>权限检查</small><strong>Amazon 运营可用；不可见利润、采购成本、供应商合同</strong></div>
+              <div class="data-tile"><small>输入方式</small><strong>直接输入需求、选择样例评论或上传 CSV</strong></div>
+              <div class="data-tile"><small>输出形式</small><strong>HTML 报告 + 结构化行动建议</strong></div>
+            </div>
+            <textarea class="skill-input" data-skill-input rows="5">${state.skillInput}</textarea>
+            <div class="tag-row">
+              <button class="btn primary" data-action="run-voc-skill">${state.skillRun ? "重新运行 VOC Skill" : "运行 VOC Skill"}</button>
+              <button class="btn ghost" data-action="fill-voc-sample">填入样例评论任务</button>
+            </div>
+          </div>
+          <div class="report-panel">
+            <span class="tag ${state.skillRun ? "good" : state.skillRunning ? "accent" : "warn"}">${state.skillRun ? "报告已生成" : state.skillRunning ? "运行中" : "等待运行"}</span>
+            <h3>${state.skillRun ? "VOC 评论洞察报告" : state.skillRunning ? "正在调用 VOC Skill" : "结果将在这里生成"}</h3>
+            ${state.skillRun ? `
+              <div class="report-grid">
+                <div class="result-row"><strong>高频痛点</strong><p>夜间识别稳定性、包装保护、设备连接说明是评论中最密集的问题。</p></div>
+                <div class="result-row"><strong>差评归因</strong><p>38% 指向安装和联网预期不一致，27% 指向包装和运输损伤，21% 指向 App 引导不足。</p></div>
+                <div class="result-row"><strong>卖点机会</strong><p>把“远程观察、夜视清晰、安装简单”转成带证据的图片和五点表达。</p></div>
+                <div class="result-row"><strong>下一步动作</strong><p>补 1 张安装流程图、1 张夜间效果图、1 条包装升级说明，并把客服 FAQ 加入知识库。</p></div>
+              </div>
+              <div class="tag-row">
+                <span class="tag good">引用 126 条评论样本</span>
+                <span class="tag blue">可沉淀为 Skill 经验</span>
+                <button class="btn small primary" data-action="submit-feedback">${state.feedbackSubmitted ? "反馈已提交" : "提交到进化补给站"}</button>
+              </div>
+            ` : state.skillRunning ? `
+              <div class="activity-log">
+                <div class="log-line"><span class="pulse-dot"></span>正在读取企业知识库与产品资料。</div>
+                <div class="log-line">正在归类差评原因、卖点机会和可执行动作。</div>
+              </div>
+            ` : `
+              <p>从数字员工页面直接调用 Skill。员工看到的是可用能力、输入框和任务结果。</p>
+              <div class="tag-row"><span class="pill">Skill v1.0</span><span class="pill">Mock 评论数据已准备</span></div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoleDetail() {
+      const role = roles.find((item) => item.id === state.focusRole) || roles[0];
+      const detailMap = {
+        amazon: [
+          ["核心 Agent", "VOC 评论洞察助手、运营复盘助手、Listing 优化助理。"],
+          ["常用 Skills", "Listing 优化、运营周报、关键词机会、竞品监控、广告词收割、库存健康。"],
+          ["数据连接", "Amazon SP-API、Amazon Ads、领星 / ERP、Sorftime、企业知识库、竞品网页证据。"],
+          ["权限范围", "只能查看自己负责的 ASIN；不可见利润、采购成本和供应商合同。"]
+        ],
+        product: [
+          ["核心 Agent", "新品机会分析员、VOC 归因助手。"],
+          ["常用 Skills", "市场机会扫描、评论需求提炼、竞品差异拆解、卖点定义、产品反馈闭环。"],
+          ["数据连接", "评论数据、竞品网页、产品资料库、会议纪要、客服反馈。"],
+          ["权限范围", "可看产品反馈和市场证据，不看财务合同。"]
+        ],
+        design: [
+          ["核心 Agent", "视觉 Brief 助手、A+ 内容助理。"],
+          ["常用 Skills", "图片 Brief 生成、竞品视觉拆解、卖点图脚本、A+ 内容建议、素材复盘。"],
+          ["数据连接", "Listing、产品资料、评论洞察、竞品图片、企业素材库。"],
+          ["权限范围", "可看产品卖点和视觉证据，不看运营利润。"]
+        ]
+      };
+      const rows = detailMap[role.id] || [
+        ["核心 Agent", `${role.name} 工作助手。`],
+        ["常用 Skills", role.desc],
+        ["数据连接", "企业知识库和岗位相关业务数据。"],
+        ["权限范围", "按岗位读取所需数据。"]
+      ];
+      return `
+        <div class="detail-panel">
+          <div class="detail-head">
+            <div>
+              <span class="tag accent">岗位详情</span>
+              <h3>${role.name}</h3>
+              <p>${role.desc}</p>
+            </div>
+            <span class="tag good">${state.selectedRoles.has(role.id) ? "已纳入发布" : "未纳入发布"}</span>
+          </div>
+          <div class="detail-grid">
+            <div class="mini-list">
+              ${rows.map(([title, desc], index) => `
+                <div class="mini-row">
+                  <span class="badge">${String(index + 1).padStart(2, "0")}</span>
+                  <div><strong>${title}</strong><p>${desc}</p></div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="run-card">
+              <span class="tag blue">可调整</span>
+              <h3>岗位发布前确认</h3>
+              <p>勾选 CLAWHUNT 当前启用的岗位后发布到员工工作台。每个岗位的调用和评分会进入 AI 落地总览。</p>
+              <div class="tag-row"><span class="pill">${role.agents} Agent</span><span class="pill">${role.skills} Skills</span><span class="pill">${role.mcp} MCP</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMcpConnections() {
+      return `
+        <div class="page-head">
+          <div>
+            <div class="kicker">MCP CONNECTIONS</div>
+            <h2>MCP 连接</h2>
+            <p>查看企业 AI 工作台能读取哪些数据源，以及每个连接器的授权状态和岗位可见范围。</p>
+          </div>
+          <button class="btn ghost" data-route="settings">查看设置</button>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card"><small>已接通</small><h3>5</h3><p>平台、广告、ERP、文档和网页证据。</p></div>
+          <div class="metric-card"><small>待授权</small><h3>1</h3><p>客服工单仍需管理员授权。</p></div>
+          <div class="metric-card"><small>异常</small><h3>0</h3><p>当前连接正常。</p></div>
+          <div class="metric-card"><small>权限角色</small><h3>3</h3><p>CEO、部门负责人、岗位员工。</p></div>
+        </div>
+        <div class="panel" style="margin-top:18px;">
+          <h3>连接器状态</h3>
+          ${table(["连接器", "类型", "当前状态", "默认权限"], [
+            ["Amazon SP-API", "平台 API", "已接通", "运营可看自己负责 ASIN"],
+            ["Amazon Ads", "广告数据", "已接通", "广告 / 运营岗位可调用"],
+            ["领星 / ERP", "运营数据", "已接通", "负责人全量，员工按岗位"],
+            ["飞书 / Excel", "协作文档", "已接通", "知识库解析使用"],
+            ["竞品网页证据", "网页采集", "已接通", "Listing 优化 Skill 使用"],
+            ["客服工单", "用户反馈", "待授权", "授权后按产品和岗位过滤"]
+          ])}
+        </div>
+      `;
+    }
+
+    function renderEvolution() {
+      const status = state.feedbackAccepted ? "已采纳并发布" : state.feedbackSubmitted ? "待管理员审核" : "等待员工反馈";
+      return `
+        <div class="page-head">
+          <div>
+            <div class="kicker">EVOLUTION STATION</div>
+            <h2>进化补给站</h2>
+            <p>把员工使用后的反馈变成可审核、可评估、可发布的公司 AI 能力升级，而不是散落在聊天里。</p>
+          </div>
+          <button class="btn primary" data-action="${state.feedbackSubmitted ? "accept-feedback" : "open-skill"}" data-skill="voc">${state.feedbackSubmitted ? state.feedbackAccepted ? "查看版本记录" : "采纳反馈并发布 v1.1" : "先运行 VOC Skill"}</button>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card"><small>待审核反馈</small><h3>${state.feedbackSubmitted && !state.feedbackAccepted ? "1" : "0"}</h3><p>来自 Amazon 运营的 VOC 报告反馈。</p></div>
+          <div class="metric-card"><small>当前 Skill</small><h3>${state.feedbackAccepted ? "v1.1" : "v1.0"}</h3><p>VOC 评论洞察 Skill。</p></div>
+          <div class="metric-card"><small>影响范围</small><h3>1 岗位</h3><p>Amazon 运营工作台。</p></div>
+          <div class="metric-card"><small>发布状态</small><h3>${state.feedbackAccepted ? "已发布" : "未发布"}</h3><p>${status}</p></div>
+        </div>
+        <div class="split" style="margin-top:18px;">
+          <div class="panel">
+            <h3>反馈审核队列</h3>
+            <div class="evolution-timeline" style="margin-top:12px;">
+              ${state.feedbackSubmitted ? `
+                <div class="item-row">
+                  <span class="tag ${state.feedbackAccepted ? "good" : "warn"}">${state.feedbackAccepted ? "已采纳" : "待审"}</span>
+                  <div><strong>VOC 报告需要把包装和夜视问题沉淀进 Skill</strong><p>员工认为这类结论可复用，建议下次自动检查包装、夜视、联网说明和客服 FAQ。</p></div>
+                  <button class="btn small ${state.feedbackAccepted ? "ghost" : "primary"}" data-action="accept-feedback">${state.feedbackAccepted ? "已发布" : "采纳"}</button>
+                </div>
+              ` : `
+                <div class="empty-state"><h3>还没有使用反馈</h3><p>员工在数字员工页面运行 Skill 并提交反馈后，会进入这里审核。</p><button class="btn primary" data-action="open-skill" data-skill="voc">去使用 VOC Skill</button></div>
+              `}
+            </div>
+          </div>
+          <div class="panel">
+            <h3>版本对比与发布影响</h3>
+            <div class="result-box">
+              <div class="result-row"><strong>v1.0 当前能力</strong><p>能分析评论痛点、差评归因、卖点机会和 Listing 建议。</p></div>
+              <div class="result-row"><strong>v1.1 更新内容</strong><p>${state.feedbackAccepted ? "已加入包装破损、夜视体验、联网说明和客服 FAQ 的固定检查项。" : "待采纳：加入包装破损、夜视体验、联网说明和客服 FAQ 的固定检查项。"}</p></div>
+              <div class="result-row"><strong>同时更新</strong><p>企业知识库待补项、VOC Skill Prompt、Connector 需求和员工工作台通知。</p></div>
+              <div class="tag-row"><span class="tag ${state.feedbackAccepted ? "good" : "warn"}">${state.feedbackAccepted ? "VOC Skill v1.1 已发布" : "等待负责人确认"}</span><span class="tag blue">可回滚到 v1.0</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRows(rows) {
+      return `<div class="progress-list">${rows.map(([name, desc, status]) => `
+        <div class="item-row">
+          <span class="tag accent">AI</span>
+          <div><strong>${name}</strong><p>${desc}</p></div>
+          <span class="tag ${status.includes("待") ? "warn" : "good"}">${status}</span>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function renderDashboard() {
+      return `
+        <div class="page-head">
+          <div>
+            <div class="kicker">AI ROLLOUT OVERVIEW</div>
+            <h2>AI 落地总览</h2>
+            <p>查看 AI 落地进度、员工使用情况、数字员工和 Skills 可用状态，以及 MCP 接通情况。</p>
+          </div>
+          <button class="btn primary" data-route="${state.published ? "digital-employees" : "home"}">${state.published ? "进入数字员工" : "继续配置发布"}</button>
+        </div>
+        ${renderTabs("dashboard", dashboardTabs, state.dashboardTab)}
+        <div class="tab-panel">${renderDashboardTab()}</div>
+      `;
+    }
+
+    function renderDashboardTab() {
+      if (state.dashboardTab === "overview") {
+        return `
+          <div class="dashboard-hero">
+            <div class="control-tower">
+              <span class="tag ${state.published ? "good" : "warn"}">${state.published ? "已发布 · 可使用" : "草稿预览 · 待发布"}</span>
+              <h3>${state.published ? "AI 已覆盖 5 个岗位，Amazon 运营可直接调用 VOC Skill" : "企业 AI 落地开荒包已生成，等待发布员工工作台"}</h3>
+              <p>企业 AI 落地开荒包已生成，当前等待发布员工工作台。下一步建议确认待办项后开放 Amazon 运营数字员工。</p>
+              <div class="impact-grid">
+                <div class="impact-card"><small>落地阶段</small><strong>${state.published ? "已发布" : "待发布"}</strong><p>${state.published ? "员工工作台已开放。" : "发布后进入数字员工。"}</p></div>
+                <div class="impact-card"><small>已配置岗位</small><strong>${state.selectedRoles.size}</strong><p>运营、产品、设计、供应链、物流。</p></div>
+                <div class="impact-card"><small>员工反馈</small><strong>${state.feedbackSubmitted ? "1" : "--"}</strong><p>${state.feedbackSubmitted ? "来自 VOC Skill 使用。" : "发布后开始收集。"}</p></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>当前待办</h3>
+              <div class="rank-list" style="margin-top:12px;">
+                <div class="rank-row"><span class="tag good">01</span><div><strong>确认岗位发布范围</strong><p>当前已勾选 ${state.selectedRoles.size} 个岗位进入员工工作台。</p></div><span class="tag good">已准备</span></div>
+                <div class="rank-row"><span class="tag warn">02</span><div><strong>授权客服工单 MCP</strong><p>可提升产品反馈和 VOC 类 Skills。</p></div><span class="tag warn">待授权</span></div>
+                <div class="rank-row"><span class="tag warn">03</span><div><strong>确认低置信知识</strong><p>18 条知识需要负责人确认或修正。</p></div><span class="tag warn">待确认</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-card"><small>数字员工</small><h3>12</h3><p>覆盖 Amazon 运营、产品、设计、供应链和物流。</p></div>
+            <div class="metric-card"><small>Skills</small><h3>28</h3><p>可单独调用，也可被 Agent 编排。</p></div>
+            <div class="metric-card"><small>MCP 连接</small><h3>5/6</h3><p>客服工单待授权，其余已接通。</p></div>
+            <div class="metric-card"><small>知识库</small><h3>126</h3><p>84 条已确认，18 条待确认。</p></div>
+          </div>
+        `;
+      }
+      if (state.dashboardTab === "usage") {
+        return table(["岗位", "调用", "活跃率", "状态"], [
+          ["Amazon 运营", state.skillRun ? "12" : "0", state.skillRun ? "已使用" : "待发布", state.feedbackSubmitted ? "已产生反馈" : "发布后统计"],
+          ["产品开发", "0", "待发布", "等待员工使用"],
+          ["平面设计师", "0", "待发布", "等待员工使用"],
+          ["供应链", "0", "待授权数据", "客服工单 / 库存明细待补"],
+          ["物流", "0", "待发布", "等待员工使用"]
+        ]);
+      }
+      if (state.dashboardTab === "assets") {
+        return table(["资产", "数量", "当前状态", "说明"], [
+          ["数字员工 Agent", "12", "可发布", "按岗位组织，Amazon 运营为主链路"],
+          ["Skills", "28", "可调用", "包含 Listing 优化、周报、图片 Brief、库存健康等"],
+          ["权限角色", "3", "已生成", "CEO、部门负责人、岗位员工"],
+          ["企业知识库", "126", "待确认 18", "已形成 Memory / Context 资产"],
+          ["Skill 使用反馈", state.feedbackSubmitted ? "1" : "0", state.feedbackSubmitted ? "已进入进化补给站" : "待使用", "用于后续优化 Skills 和知识库"]
+        ]);
+      }
+      if (state.dashboardTab === "connectors") {
+        return renderMcpConnections();
+      }
+      return renderRows([
+        ["Amazon 运营 VOC 反馈", state.feedbackSubmitted ? "VOC 报告结论可复用，建议升级 Skill 检查项。" : "运行 VOC Skill 后等待员工反馈。", state.feedbackSubmitted ? state.feedbackAccepted ? "已采纳" : "待审核" : "待使用"],
+        ["补充客服工单摘要", "可提升产品反馈闭环和 VOC 类 Skills。", "建议"],
+        ["补充广告搜索词报告", "可提升 Listing 和广告类 Skills。", "建议"],
+        ["确认低置信知识", "18 条企业知识需要负责人确认。", "待处理"]
+      ]);
+    }
+
+    function table(headers, rows) {
+      return `<table class="table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+
+    function renderSettings() {
+      return `
+        <div class="page-head">
+          <div>
+            <div class="kicker">SETTINGS</div>
+            <h2>设置</h2>
+            <p>管理员可调整主题、模型策略和接口状态。</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3>主题</h3>
+            <div class="option-row" style="margin-top:12px;">
+              <button class="option ${state.theme === "dark" ? "active" : ""}" data-action="set-theme" data-value="dark">深色</button>
+              <button class="option ${state.theme === "light" ? "active" : ""}" data-action="set-theme" data-value="light">浅色</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>模型策略</h3>
+            <div class="option-row" style="margin-top:12px;">
+              ${[["balanced", "平衡模式"], ["quality", "质量优先"], ["cost", "成本优先"]].map(([id, label]) => `<button class="option ${state.model === id ? "active" : ""}" data-action="set-model" data-value="${id}">${label}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:18px;">
+          <h3>接口状态</h3>
+          <div class="summary-grid" style="margin-top:12px;">
+            <div class="data-tile"><small>企业资料解析</small><strong>接口已就绪 · 可解析会议纪要、周报、岗位表和产品资料</strong></div>
+            <div class="data-tile"><small>开荒包生成</small><strong>接口已就绪 · 可生成企业 AI 落地开荒包</strong></div>
+            <div class="data-tile"><small>Skill 运行</small><strong>接口已就绪 · 可运行已发布 Skills</strong></div>
+            <div class="data-tile"><small>AI 落地总览</small><strong>接口已就绪 · 可统计员工试用和反馈</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTabs(scope, tabs, active) {
+      return `<div class="tabs">${tabs.map((tab) => `<button class="tab ${tab.id === active ? "active" : ""}" data-tab-scope="${scope}" data-tab="${tab.id}">${tab.label}</button>`).join("")}</div>`;
+    }
+
+    function renderScreen() {
+      if (state.workspace === "setup") return renderHome();
+      if (state.route === "ai-overview") return renderDashboard();
+      if (state.route === "knowledge") return renderKnowledge();
+      if (state.route === "digital-employees") return renderWorkbench();
+      if (state.route === "mcp") return renderMcpConnections();
+      if (state.route === "evolution") return renderEvolution();
+      return renderSettings();
+    }
+
+    function metaForRoute() {
+      if (state.workspace === "setup") {
+        return {
+          kicker: "FDE Agent",
+          title: "AI 开荒配置",
+          actions: ""
+        };
+      }
+      return { kicker: "FDE Agent", title: "企业 AI 工作台", actions: "" };
+    }
+
+    function render() {
+      document.body.dataset.mode = state.theme;
+      renderNav();
+      renderWorkspaceSwitch();
+      renderTop(metaForRoute());
+      $("#screen").innerHTML = renderScreen();
+      $("#chatRoot").innerHTML = renderGlobalChat();
+    }
+
+    function renderGlobalChat() {
+      return `
+        <button class="btn primary chat-fab" data-action="toggle-chat">全局 AI 对话</button>
+        <section class="chat-drawer ${state.chatOpen ? "open" : ""}">
+          <div class="chat-head">
+            <div class="detail-head" style="padding:0; border:0;">
+              <div>
+                <span class="tag accent">Global Memory</span>
+                <h3>FDE Agent</h3>
+                <p>读取企业画像、开荒包、知识库、当前页面和已发布 Skills。</p>
+              </div>
+              <button class="btn small ghost" data-action="toggle-chat">关闭</button>
+            </div>
+          </div>
+          <div class="chat-body">
+            ${state.chatMessages.map((message) => `<div class="chat-message ${message.role === "user" ? "user" : ""}">${message.text}</div>`).join("")}
+          </div>
+          <div class="chat-foot">
+            <textarea class="chat-input" data-chat-input rows="3" placeholder="问我企业开荒包、知识库，或输入：帮我调用 VOC Skill。"></textarea>
+            <div class="tag-row">
+              <button class="btn primary" data-action="send-chat">发送</button>
+              <button class="btn ghost" data-action="chat-run-voc">调用 VOC Skill</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function startAnalysisRun() {
+      if (analysisTimer) clearInterval(analysisTimer);
+      state.analysisStarted = true;
+      state.analysisProgress = 0;
+      state.analysisStep = 0;
+      render();
+      analysisTimer = setInterval(() => {
+        state.analysisProgress = Math.min(100, state.analysisProgress + 16);
+        state.analysisStep = Math.min(analysisSteps.length - 1, Math.floor((state.analysisProgress / 100) * analysisSteps.length));
+        if (state.analysisProgress >= 100) {
+          clearInterval(analysisTimer);
+          analysisTimer = null;
+          state.analysisStep = analysisSteps.length - 1;
+          showToast("AI 解析完成，可以确认和编辑公司理解。");
+        }
+        render();
+      }, 520);
+    }
+
+    function startSkillRun() {
+      if (skillTimer) clearTimeout(skillTimer);
+      state.skillRunning = true;
+      state.skillRun = false;
+      state.workbenchTab = "runtime";
+      state.route = "digital-employees";
+      showToast("正在调用 VOC 评论洞察 Skill。");
+      render();
+      skillTimer = setTimeout(() => {
+        state.skillRunning = false;
+        state.skillRun = true;
+        state.trialRun = true;
+        state.chatMessages.push({ role: "ai", text: "VOC 评论洞察 Skill 已完成，报告已生成。你可以查看报告并提交到进化补给站。" });
+        showToast("VOC 报告已生成。");
+        render();
+      }, 900);
+    }
+
+    function handleClick(event) {
+      const workspaceButton = event.target.closest("[data-workspace]");
+      if (workspaceButton) {
+        setWorkspace(workspaceButton.dataset.workspace);
+        return;
+      }
+
+      const routeButton = event.target.closest("[data-route]");
+      if (routeButton) {
+        setRoute(routeButton.dataset.route);
+        return;
+      }
+
+      const homeCard = event.target.closest("[data-action='open-home']");
+      if (homeCard) {
+        setRoute("home");
+        return;
+      }
+
+      const stepNavButton = event.target.closest("[data-step-nav]");
+      if (stepNavButton) {
+        const index = Number(stepNavButton.dataset.stepNav);
+        setStep(index);
+        return;
+      }
+
+      const stepButton = event.target.closest("[data-step]");
+      if (stepButton) {
+        const index = Number(stepButton.dataset.step);
+        if (index <= state.maxStep) setStep(index);
+        return;
+      }
+
+      const industryButton = event.target.closest("[data-industry]");
+      if (industryButton) {
+        const item = industries.find((industry) => industry.id === industryButton.dataset.industry);
+        if (!item.available) {
+          showToast("该行业模板待配置，当前先进入跨境电商工作台。");
+          return;
+        }
+        state.selectedIndustry = item.id;
+        setStep(1);
+        return;
+      }
+
+      const answerButton = event.target.closest("[data-answer]");
+      if (answerButton) {
+        state.answers[answerButton.dataset.answer] = answerButton.dataset.value;
+        render();
+        return;
+      }
+
+      const sourceButton = event.target.closest("[data-source]");
+      if (sourceButton) {
+        const id = sourceButton.dataset.source;
+        if (state.sources.has(id)) state.sources.delete(id);
+        else state.sources.add(id);
+        render();
+        return;
+      }
+
+      const roleButton = event.target.closest("[data-role]");
+      if (roleButton) {
+        const id = roleButton.dataset.role;
+        state.focusRole = id;
+        if (state.selectedRoles.has(id)) state.selectedRoles.delete(id);
+        else state.selectedRoles.add(id);
+        render();
+        return;
+      }
+
+      const packageButton = event.target.closest("[data-package]");
+      if (packageButton) {
+        state.selectedPackage = packageButton.dataset.package;
+        render();
+        return;
+      }
+
+      const tabButton = event.target.closest("[data-tab-scope]");
+      if (tabButton) {
+        const scope = tabButton.dataset.tabScope;
+        if (scope === "knowledge") state.knowledgeTab = tabButton.dataset.tab;
+        if (scope === "workbench") state.workbenchTab = tabButton.dataset.tab;
+        if (scope === "dashboard") state.dashboardTab = tabButton.dataset.tab;
+        render();
+        return;
+      }
+
+      const action = event.target.closest("[data-action]");
+      if (!action) return;
+      const name = action.dataset.action;
+
+      if (name === "start-wizard" || name === "continue-wizard") {
+        setStep(state.step || 0);
+        return;
+      }
+      if (name === "sample-package") {
+        state.mode = "wizard";
+        state.step = 5;
+        state.maxStep = Math.max(state.maxStep, 5);
+        render();
+        return;
+      }
+      if (name === "next-step") {
+        if (state.step === steps.length - 1) {
+          state.published = true;
+          state.workspace = "workbench";
+          setRoute("ai-overview");
+          return;
+        }
+        setStep(state.step + 1);
+        return;
+      }
+      if (name === "prev-step") {
+        setStep(state.step - 1);
+        return;
+      }
+      if (name === "skip-sources") {
+        showToast("已跳过资料上传，后续可在企业知识库里补充。");
+        setStep(3);
+        return;
+      }
+      if (name === "start-analysis") {
+        startAnalysisRun();
+        return;
+      }
+      if (name === "choose-files") {
+        const input = $("#fileInput");
+        if (input && typeof input.click === "function") input.click();
+        return;
+      }
+      if (name === "toggle-understanding") {
+        state.expandedUnderstanding = state.expandedUnderstanding === action.dataset.card ? null : action.dataset.card;
+        render();
+        return;
+      }
+      if (name === "edit-understanding") {
+        state.editingUnderstanding = action.dataset.card;
+        state.expandedUnderstanding = action.dataset.card;
+        render();
+        return;
+      }
+      if (name === "save-understanding") {
+        const input = document.querySelector(`[data-understanding-edit="${action.dataset.card}"]`);
+        if (input) state.understandingEdits[action.dataset.card] = input.value.trim() || state.understandingEdits[action.dataset.card] || "";
+        state.editingUnderstanding = null;
+        showToast("已保存对 AI 理解的修正。");
+        render();
+        return;
+      }
+      if (name === "cancel-understanding") {
+        state.editingUnderstanding = null;
+        render();
+        return;
+      }
+      if (name === "need-package") {
+        showToast("请先完成企业理解并生成企业 AI 落地开荒包。");
+        setStep(Math.max(state.step, 5));
+        return;
+      }
+      if (name === "publish") {
+        state.published = true;
+        state.trialRun = true;
+        state.dashboardTab = "overview";
+        showToast("岗位工作台已发布，AI 落地总览已生成。");
+        setRoute("ai-overview");
+        return;
+      }
+      if (name === "open-skill") {
+        state.workspace = "workbench";
+        state.route = "digital-employees";
+        state.workbenchTab = "runtime";
+        render();
+        return;
+      }
+      if (name === "show-toast") {
+        showToast("这项能力已配置，本次黑客松主链路先演示 VOC 评论洞察。");
+        return;
+      }
+      if (name === "fill-voc-sample") {
+        state.skillInput = "请分析 demo_reviews.csv 中最近 126 条评论，重点找出差评归因、包装/夜视/联网问题、可复用卖点和 Listing 优化动作。";
+        showToast("已填入 VOC 样例任务。");
+        render();
+        return;
+      }
+      if (name === "run-voc-skill") {
+        const input = document.querySelector("[data-skill-input]");
+        if (input) state.skillInput = input.value.trim() || state.skillInput;
+        startSkillRun();
+        return;
+      }
+      if (name === "submit-feedback") {
+        state.feedbackSubmitted = true;
+        state.chatMessages.push({ role: "ai", text: "已把 VOC 报告反馈送入进化补给站，等待管理员审核是否升级到 Skill v1.1。" });
+        showToast("反馈已进入进化补给站。");
+        render();
+        return;
+      }
+      if (name === "accept-feedback") {
+        if (!state.feedbackSubmitted) {
+          state.feedbackSubmitted = true;
+        }
+        state.feedbackAccepted = true;
+        state.chatMessages.push({ role: "ai", text: "管理员已采纳反馈，VOC 评论洞察 Skill 已从 v1.0 更新到 v1.1。" });
+        showToast("已发布 VOC Skill v1.1。");
+        render();
+        return;
+      }
+      if (name === "toggle-chat") {
+        state.chatOpen = !state.chatOpen;
+        render();
+        return;
+      }
+      if (name === "send-chat") {
+        const input = document.querySelector("[data-chat-input]");
+        const text = input && input.value.trim() ? input.value.trim() : "现在这家公司最应该先用哪个 Skill？";
+        state.chatMessages.push({ role: "user", text });
+        if (/VOC|评论|skill|Skill|调用/.test(text)) {
+          state.chatMessages.push({ role: "ai", text: "我可以直接调用 VOC 评论洞察 Skill。已为你打开数字员工里的运行面板。" });
+          state.workbenchTab = "runtime";
+          state.workspace = "workbench";
+          state.route = "digital-employees";
+        } else {
+          state.chatMessages.push({ role: "ai", text: "基于当前开荒包，第一阶段建议先跑 Amazon 运营的 VOC 评论洞察，因为它能同时服务产品、Listing、客服和设计 Brief。" });
+        }
+        render();
+        return;
+      }
+      if (name === "chat-run-voc") {
+        state.chatMessages.push({ role: "user", text: "帮我调用 VOC 评论洞察 Skill。" });
+        startSkillRun();
+        return;
+      }
+      if (name === "set-theme") {
+        state.theme = action.dataset.value;
+        showToast(state.theme === "dark" ? "已切换为深色主题。" : "已切换为浅色主题。");
+        render();
+        return;
+      }
+      if (name === "set-model") {
+        state.model = action.dataset.value;
+        showToast("模型策略已更新。");
+        render();
+      }
+    }
+
+    function handleFileChange(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      state.uploadedFiles = files.slice(0, 4).map((file) => file.name);
+      ["meeting", "weekly", "org", "sop", "listing"].forEach((id) => state.sources.add(id));
+      showToast(`已上传 ${files.length} 个文件，AI 解析会使用这些资料。`);
+      render();
+    }
+
+    document.addEventListener("click", handleClick);
+    document.addEventListener("change", (event) => {
+      if (event.target && event.target.id === "fileInput") handleFileChange(event);
+    });
+    document.addEventListener("input", (event) => {
+      if (event.target && event.target.dataset.customAnswer) {
+        state.customAnswers[event.target.dataset.customAnswer] = event.target.value;
+      }
+      if (event.target && event.target.dataset.skillInput !== undefined) {
+        state.skillInput = event.target.value;
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

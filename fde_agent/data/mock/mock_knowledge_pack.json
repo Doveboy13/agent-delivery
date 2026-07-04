@@ -1,0 +1,30 @@
+{
+  "title": "CLAWHUNT 企业 AI 落地开荒包",
+  "status": "draft",
+  "knowledge_base": [
+    "公司画像",
+    "岗位上下文",
+    "Amazon 运营 SOP",
+    "Listing 优化规则",
+    "评论洞察方法论",
+    "权限与敏感边界"
+  ],
+  "digital_employees": [
+    "Amazon 运营助手",
+    "Listing 优化助手",
+    "评论洞察助手",
+    "广告复盘助手"
+  ],
+  "connectors": [
+    {"name": "评论数据", "status": "mock_connected"},
+    {"name": "Excel/飞书表格", "status": "mock_connected"},
+    {"name": "Amazon SP-API", "status": "not_connected"},
+    {"name": "Amazon Ads", "status": "not_connected"}
+  ],
+  "permissions": [
+    "Amazon 运营可读评论、Q&A、Listing 文案和运营 SOP",
+    "普通员工不可见利润、采购成本、供应商合同和人员评价",
+    "VOC Skill 默认只输出业务建议，不输出敏感财务字段"
+  ]
+}
+

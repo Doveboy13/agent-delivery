@@ -1,0 +1,14 @@
+{
+  "stage_id": "workbench",
+  "title": "企业 AI 工作台",
+  "skill_id": "workspace",
+  "required_role": "viewer",
+  "description": "数字员工工作台：技能目录 + 技能详情 + VOC 运行器 + 报告展示",
+  "sub_skill_id": "voc_analysis",
+  "components": [
+    {"component": "workbench_skill_catalog.html", "purpose": "数字员工与技能列表"},
+    {"component": "workbench_skill_detail.html", "purpose": "当前技能详情"},
+    {"component": "voc_skill_runner.html", "purpose": "VOC 运行入口"},
+    {"component": "voc_report.html", "purpose": "VOC 报告（运行后展示）"}
+  ]
+}
